@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>PICKLEBALL – Admin Portal</title>
   <style>
     :root {
@@ -10,11 +10,13 @@
       --green-dark: #0f4d24;
       --yellow: #f5d76e;
       --yellow-bright: #ffe566;
+      --yellow-deep: #d4b84a;
       --bg: #0b1f12;
       --card: #132a1a;
       --card2: #1a3222;
       --text: #f0f7f2;
       --muted: #a8c4b0;
+      --bd: #2a3f30;
       --danger: #e74c3c;
       --success: #27ae60;
       --warning: #f39c12;
@@ -23,15 +25,18 @@
       --shadow: 0 6px 24px rgba(0,0,0,0.3);
       --sidebar-w: 240px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       min-height: 100dvh;
-      -webkit-tap-highlight-color: transparent;
     }
+
+    /* —— Login —— */
     .login-screen {
       min-height: 100dvh;
       display: flex;
@@ -64,7 +69,7 @@
       width: 100%;
       padding: 0.9rem 1rem;
       border-radius: 10px;
-      border: 2px solid #2a3f30;
+      border: 2px solid var(--bd);
       background: #0f1f15;
       color: var(--text);
       font-size: 1rem;
@@ -73,6 +78,8 @@
     .login-card input:focus { outline: none; border-color: var(--yellow); }
     .login-error { color: #ff8a7a; font-size: 0.85rem; margin-bottom: 0.8rem; display: none; }
     .login-error.show { display: block; }
+
+    /* —— App shell —— */
     .app { display: none; min-height: 100dvh; }
     .app.show { display: flex; flex-direction: column; }
     .topbar {
@@ -81,7 +88,7 @@
       position: sticky; top: 0; z-index: 50;
     }
     .topbar .brand { font-weight: 800; font-size: 1.1rem; color: var(--yellow-bright); }
-    .topbar .menu-btn { background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; padding: 0.3rem; }
+    .topbar .menu-btn { background: none; border: none; color: var(--text); font-size: 1.4rem; padding: 0.3rem; }
     .sidebar {
       position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100%;
       background: var(--card); border-right: 1px solid #1e3a28; padding: 1.5rem 0;
@@ -105,7 +112,7 @@
     .sidebar .logout { margin-top: auto; padding: 1rem 1.2rem; border-top: 1px solid #1e3a28; }
     .sidebar .logout button {
       width: 100%; background: transparent; border: 1.5px solid var(--muted);
-      color: var(--muted); padding: 0.7rem; border-radius: 8px; font-weight: 600; cursor: pointer;
+      color: var(--muted); padding: 0.7rem; border-radius: 8px; font-weight: 600;
     }
     .sidebar .logout button:hover { border-color: var(--danger); color: var(--danger); }
     .overlay-sidebar { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 90; display: none; }
@@ -122,9 +129,28 @@
     .page.active { display: block; }
     .page-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 0.8rem; margin-bottom: 1.4rem;
+      gap: 0.8rem; margin-bottom: 1.2rem;
     }
     .page-header h1 { font-size: 1.45rem; font-weight: 800; }
+
+    /* —— Buttons —— */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.55rem 0.9rem; border: none; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 700; transition: all 0.15s;
+    }
+    .btn-sm { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
+    .btn-primary { background: linear-gradient(135deg, var(--yellow-bright), #e8c547); color: #1a2e1a; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: transparent; border: 1.5px solid var(--danger); color: var(--danger); }
+    .btn-danger:hover { background: rgba(231,76,60,0.15); }
+    .btn-ghost { background: transparent; border: 1.5px solid var(--muted); color: var(--muted); }
+    .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+    .btn-block { width: 100%; }
+
+    /* —— Dashboard —— */
     .stats-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 0.8rem; margin-bottom: 1.6rem;
@@ -138,9 +164,11 @@
     .stat-card.pending .value { color: var(--warning); }
     .stat-card.confirmed .value { color: var(--success); }
     .stat-card.revenue .value { color: #7ddea0; }
+
+    /* —— Filters & lists —— */
     .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem; align-items: center; }
     .filters select, .filters input {
-      padding: 0.6rem 0.85rem; border-radius: 8px; border: 2px solid #2a3f30;
+      padding: 0.6rem 0.85rem; border-radius: 8px; border: 2px solid var(--bd);
       background: #0f1f15; color: var(--text); font-size: 0.9rem;
     }
     .filters select:focus, .filters input:focus { outline: none; border-color: var(--yellow); }
@@ -166,35 +194,145 @@
     .status-badge.cancelled { background: rgba(100,100,100,0.3); color: #aaa; }
     .booking-card .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.35rem; }
     .booking-card .meta strong { color: var(--text); }
-    .booking-card .contact { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.7rem; }
+    .booking-card .contact { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.5rem; }
     .booking-card .contact a { color: var(--info); text-decoration: none; }
-    .booking-card .actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
-      padding: 0.55rem 0.9rem; border: none; border-radius: 8px;
-      font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    .booking-card .note-line {
+      font-size: 0.82rem; color: var(--yellow-deep); background: rgba(245,215,110,0.08);
+      padding: 0.35rem 0.6rem; border-radius: 6px; margin-bottom: 0.6rem;
     }
-    .btn-sm { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
-    .btn-primary { background: linear-gradient(135deg, var(--yellow-bright), #e8c547); color: #1a2e1a; }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-success:hover { filter: brightness(1.1); }
-    .btn-danger { background: transparent; border: 1.5px solid var(--danger); color: var(--danger); }
-    .btn-danger:hover { background: rgba(231,76,60,0.15); }
-    .btn-ghost { background: transparent; border: 1.5px solid var(--muted); color: var(--muted); }
-    .btn-ghost:hover { border-color: var(--text); color: var(--text); }
-    .btn-block { width: 100%; }
+    .booking-card .actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
     .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
-    .toast {
-      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
-      background: var(--card2); color: var(--text); padding: 0.85rem 1.3rem; border-radius: 10px;
-      font-weight: 600; font-size: 0.9rem; box-shadow: var(--shadow); z-index: 200;
-      opacity: 0; transition: all 0.3s ease; max-width: 90%; text-align: center;
+
+    /* —— Schedule (court / date / slots) —— */
+    .st { font-size: 1.05rem; font-weight: 700; margin: 1.1rem 0 0.55rem; }
+    .courts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .court {
+      background: var(--card); border: 2px solid var(--bd); border-radius: 14px;
+      padding: 0.85rem 0.3rem; color: var(--text); transition: transform 0.12s, border-color 0.2s;
+      text-align: center;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-    .toast.success { border-left: 4px solid var(--success); }
-    .toast.error { border-left: 4px solid var(--danger); }
+    .court:active { transform: scale(0.96); }
+    .court b { display: block; font-size: 1.5rem; font-weight: 900; color: var(--yellow-bright); line-height: 1; }
+    .court small { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 0.3rem; }
+    .court.on {
+      background: linear-gradient(145deg, #2a3f28, #1a3222);
+      border-color: var(--yellow-deep);
+      box-shadow: 0 0 0 2px rgba(245, 215, 110, 0.2);
+    }
+    .qrow { display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.2rem 0 0.5rem; scrollbar-width: none; }
+    .qrow::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none; min-height: 42px; padding: 0 1rem; border-radius: 12px;
+      border: 2px solid var(--bd); background: var(--card); font-weight: 700; font-size: 0.85rem;
+      color: var(--muted); display: flex; align-items: center; position: relative;
+    }
+    .chip:active { transform: scale(0.95); }
+    .chip.on { background: rgba(245,215,110,0.15); border-color: var(--yellow); color: var(--yellow-bright); }
+    .chip.nx { background: #1a3222; color: var(--yellow-bright); border-color: var(--yellow-deep); }
+    .chip input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+    .strip {
+      display: flex; gap: 0.45rem; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 0.2rem 0 0.5rem; scrollbar-width: none;
+    }
+    .strip::-webkit-scrollbar { display: none; }
+    .dc {
+      flex: none; scroll-snap-align: center; width: 56px; padding: 0.55rem 0;
+      border-radius: 14px; border: 2px solid var(--bd); background: var(--card);
+      display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted);
+    }
+    .dc:active { transform: scale(0.94); }
+    .dc small { font-size: 0.65rem; font-weight: 600; }
+    .dc b { font-size: 1.15rem; color: var(--text); }
+    .dc.sel {
+      background: linear-gradient(145deg, #2a3f28, #1a3222);
+      border-color: var(--yellow-deep);
+    }
+    .dc.sel small, .dc.sel b { color: var(--yellow-bright); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #2a3f30; }
+    .dot.g { background: #27ae60; }
+    .dot.y { background: #f39c12; }
+    .dot.r { background: var(--danger); }
+    .legend { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .hint { font-weight: 700; font-size: 0.9rem; margin: 0.2rem 0 0.7rem; color: var(--yellow-deep); min-height: 1.2em; }
+    .sg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.8rem; }
+    .slot {
+      position: relative; min-height: 48px; border: 2px solid var(--bd); background: var(--card);
+      border-radius: 12px; font-weight: 600; font-size: 0.88rem; color: var(--muted);
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+    .slot:active:not(:disabled) { transform: scale(0.94); }
+    .slot.sel {
+      background: linear-gradient(145deg, #2a3f28, #1a3222);
+      border-color: var(--yellow-deep); color: var(--yellow-bright);
+    }
+    .slot.b {
+      background: rgba(231,76,60,0.12); color: #e88a82; border-color: rgba(231,76,60,0.35);
+      text-decoration: line-through; cursor: pointer;
+    }
+    .slot.b.sel { background: rgba(231,76,60,0.25); border-color: var(--danger); color: #ffb0a8; text-decoration: none; }
+    .slot.p { opacity: 0.35; cursor: not-allowed; }
+    .slot.l {
+      background: rgba(243,156,18,0.12); color: #f5c26b; border-color: rgba(243,156,18,0.4);
+    }
+    .slot.l::after {
+      content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px;
+      border-radius: 50%; background: #f39c12; animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 50% { opacity: 0.3; } }
+    .dur-row { display: flex; gap: 0.45rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+    .dur-row .chip { flex: 1; min-width: 64px; justify-content: center; }
+    .schedule-bar {
+      position: sticky; bottom: 0; left: 0; right: 0; z-index: 40;
+      display: none; align-items: center; justify-content: space-between; gap: 0.8rem;
+      padding: 0.85rem 1rem; margin: 0 -1rem -1.2rem; background: rgba(19,42,26,0.97);
+      backdrop-filter: blur(10px); border-top: 1px solid #1e3a28;
+      box-shadow: 0 -8px 24px rgba(0,0,0,0.25);
+    }
+    .schedule-bar.show { display: flex; }
+    .schedule-bar b { display: block; font-size: 0.92rem; }
+    .schedule-bar small { color: var(--muted); font-size: 0.8rem; }
+    .schedule-bar .btn { white-space: nowrap; }
+    @media (min-width: 900px) {
+      .schedule-bar { margin: 0; border-radius: 12px 12px 0 0; }
+    }
+
+    /* —— Forms in sheets/modals —— */
+    .fg { margin-bottom: 0.85rem; }
+    .fg label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+    .fg input, .fg textarea {
+      width: 100%; padding: 0.85rem 1rem; border-radius: 10px;
+      border: 2px solid var(--bd); background: #0f1f15; color: var(--text); font-size: 16px;
+    }
+    .fg input:focus, .fg textarea:focus { outline: 0; border-color: var(--yellow); }
+    .fg textarea { min-height: 88px; resize: vertical; }
+    .sum {
+      background: rgba(245,215,110,0.08); border-radius: 12px; padding: 0.85rem;
+      font-size: 0.9rem; color: var(--yellow-deep); font-weight: 600; margin: 0.5rem 0 1rem; line-height: 1.5;
+    }
+    .err {
+      display: none; background: rgba(231,76,60,0.15); border: 1px solid rgba(231,76,60,0.4);
+      color: #ff8a7a; border-radius: 10px; padding: 0.7rem; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.8rem;
+    }
+    .err.show { display: block; }
+
+    /* —— Bottom sheet (reserve) —— */
+    .sbg {
+      position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,0.55);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s; display: flex; align-items: flex-end;
+    }
+    .sbg.open { opacity: 1; pointer-events: auto; }
+    .sheet {
+      width: 100%; max-width: 480px; margin: 0 auto; max-height: 92dvh; overflow-y: auto;
+      background: var(--card); border-radius: 22px 22px 0 0;
+      padding: 0.6rem 1.15rem calc(1.3rem + env(safe-area-inset-bottom));
+      transform: translateY(100%); transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .open .sheet { transform: none; }
+    .grab { width: 42px; height: 5px; border-radius: 9px; background: var(--bd); margin: 0 auto 0.8rem; }
+    .sheet h3 { margin-bottom: 0.4rem; font-size: 1.15rem; }
+
+    /* —— Modals —— */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none;
       align-items: center; justify-content: center; z-index: 150; padding: 1.2rem;
@@ -202,7 +340,7 @@
     .modal-overlay.show { display: flex; }
     .modal {
       background: var(--card); border-radius: 16px; padding: 1.6rem 1.4rem;
-      width: 100%; max-width: 360px; text-align: center;
+      width: 100%; max-width: 380px; text-align: center;
     }
     .modal h3 { margin-bottom: 0.5rem; font-size: 1.15rem; }
     .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.3rem; }
@@ -214,15 +352,33 @@
     }
     .detail-grid .d-label { color: var(--muted); }
     .detail-grid .d-value { font-weight: 600; text-align: right; max-width: 60%; word-break: break-all; }
+
+    /* —— Toast & loading —— */
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--card2); color: var(--text); padding: 0.85rem 1.3rem; border-radius: 10px;
+      font-weight: 600; font-size: 0.9rem; box-shadow: var(--shadow); z-index: 200;
+      opacity: 0; transition: all 0.3s ease; max-width: 90%; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.error { border-left: 4px solid var(--danger); }
     .loading-bar {
       position: fixed; top: 0; left: 0; height: 3px; background: var(--yellow);
       width: 0%; z-index: 9999; transition: width 0.3s;
     }
+    .sk {
+      border-color: transparent;
+      background: linear-gradient(90deg, #1a3222 25%, #243d2c 50%, #1a3222 75%);
+      background-size: 200% 100%; animation: sh 1.2s infinite;
+    }
+    @keyframes sh { to { background-position: -200% 0; } }
   </style>
 </head>
 <body>
   <div class="loading-bar" id="loadingBar"></div>
 
+  <!-- Login -->
   <div id="loginScreen" class="login-screen">
     <div class="login-card">
       <div class="logo">PICKLEBALL</div>
@@ -234,9 +390,10 @@
     </div>
   </div>
 
+  <!-- App -->
   <div id="app" class="app">
     <div class="topbar">
-      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
       <div class="brand">PICKLEBALL Admin</div>
       <div style="width:32px;"></div>
     </div>
@@ -244,27 +401,69 @@
     <aside class="sidebar" id="sidebar">
       <div class="side-brand">PICKLEBALL</div>
       <nav>
-        <a href="#" class="active" data-page="dashboard" onclick="navTo('dashboard'); return false;">📊 Dashboard</a>
+        <a href="#" class="active" data-page="schedule" onclick="navTo('schedule'); return false;">📅 Schedule</a>
+        <a href="#" data-page="dashboard" onclick="navTo('dashboard'); return false;">📊 Dashboard</a>
         <a href="#" data-page="bookings" onclick="navTo('bookings'); return false;">📋 All Bookings</a>
         <a href="#" data-page="pending" onclick="navTo('pending'); return false;">⏳ Pending</a>
-        <a href="#" data-page="today" onclick="navTo('today'); return false;">📅 Today</a>
+        <a href="#" data-page="today" onclick="navTo('today'); return false;">🌤 Today</a>
       </nav>
       <div class="logout"><button onclick="logout()">Log out</button></div>
     </aside>
+
     <main class="main">
-      <div id="page-dashboard" class="page active">
+      <!-- Schedule -->
+      <div id="page-schedule" class="page active">
+        <div class="page-header">
+          <h1>Schedule</h1>
+          <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
+        </div>
+
+        <h2 class="st" style="margin-top:0">Choose court</h2>
+        <div class="courts" id="courts"></div>
+
+        <h2 class="st">Pick a day</h2>
+        <div class="qrow">
+          <button type="button" class="chip nx" onclick="nextAvail()">⚡ Next open</button>
+          <button type="button" class="chip" onclick="quick('today')">Today</button>
+          <button type="button" class="chip" onclick="quick('tom')">Tomorrow</button>
+          <button type="button" class="chip" onclick="quick('wknd')">Weekend</button>
+          <label class="chip">📅 More<input type="date" id="dp" /></label>
+        </div>
+        <div class="strip" id="strip"></div>
+        <div class="legend">● open &nbsp;<span style="color:#f39c12">●</span> filling &nbsp;<span style="color:var(--danger)">●</span> full &nbsp;· tap reserved to manage</div>
+
+        <div id="slotsSection" class="hide" style="display:none">
+          <h2 class="st" id="slotsTitle"></h2>
+          <div class="hint" id="hint"></div>
+          <div class="dur-row" id="durRow" style="display:none"></div>
+          <div class="sg" id="sg"></div>
+        </div>
+
+        <div class="schedule-bar" id="scheduleBar">
+          <div>
+            <b id="barInfo"></b>
+            <small id="barTime"></small>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openReserveSheet()">Reserve →</button>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="page-dashboard" class="page">
         <div class="page-header">
           <h1>Dashboard</h1>
-          <button class="btn btn-ghost btn-sm" onclick="refreshViews()">↻ Refresh</button>
+          <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
         </div>
         <div class="stats-grid" id="statsGrid"></div>
         <h2 style="font-size:1.05rem; margin-bottom:0.8rem; font-weight:700;">Needs Attention</h2>
         <div id="pendingQuick" class="booking-list"></div>
       </div>
+
+      <!-- All Bookings -->
       <div id="page-bookings" class="page">
         <div class="page-header">
           <h1>All Bookings</h1>
-          <button class="btn btn-ghost btn-sm" onclick="refreshViews()">↻ Refresh</button>
+          <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
         </div>
         <div class="filters">
           <select id="filterStatus" onchange="renderBookings()">
@@ -275,32 +474,61 @@
           </select>
           <select id="filterCourt" onchange="renderBookings()">
             <option value="all">All courts</option>
-            <option value="A">Court A</option>
-            <option value="B">Court B</option>
-            <option value="C">Court C</option>
+            <option value="A">Court 1</option>
+            <option value="B">Court 2</option>
+            <option value="C">Court 3</option>
           </select>
           <input type="date" id="filterDate" onchange="renderBookings()" />
           <button class="btn btn-ghost btn-sm" onclick="clearFilters()">Clear</button>
         </div>
         <div id="bookingsList" class="booking-list"></div>
       </div>
+
+      <!-- Pending -->
       <div id="page-pending" class="page">
         <div class="page-header">
           <h1>Pending Confirmation</h1>
-          <button class="btn btn-ghost btn-sm" onclick="refreshViews()">↻ Refresh</button>
+          <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
         </div>
         <div id="pendingList" class="booking-list"></div>
       </div>
+
+      <!-- Today -->
       <div id="page-today" class="page">
         <div class="page-header">
           <h1>Today’s Schedule</h1>
-          <button class="btn btn-ghost btn-sm" onclick="refreshViews()">↻ Refresh</button>
+          <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
         </div>
         <div id="todayList" class="booking-list"></div>
       </div>
     </main>
   </div>
 
+  <!-- Reserve bottom sheet -->
+  <div class="sbg" id="reserveSheet" onclick="closeReserveSheet()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="grab"></div>
+      <h3>Mark as reserved</h3>
+      <div class="sum" id="reserveSum"></div>
+      <div class="err" id="reserveError" role="alert"></div>
+      <div class="fg">
+        <label for="reserveNote">Note (optional)</label>
+        <textarea id="reserveNote" placeholder="Walk-in, phone booking, maintenance, blocked…"></textarea>
+      </div>
+      <div class="fg">
+        <label for="reserveName">Name (optional)</label>
+        <input id="reserveName" placeholder="Customer or contact name" autocomplete="name" />
+      </div>
+      <div class="fg">
+        <label for="reservePhone">Phone (optional)</label>
+        <input id="reservePhone" type="tel" inputmode="tel" placeholder="09XX XXX XXXX" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="reserveBtn" onclick="submitReserve()">✓ Mark reserved</button>
+      <button type="button" class="btn btn-ghost btn-block" style="margin-top:0.5rem" onclick="closeReserveSheet()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Confirm / delete modal -->
   <div id="actionModal" class="modal-overlay">
     <div class="modal">
       <h3 id="modalTitle">Confirm</h3>
@@ -312,11 +540,12 @@
     </div>
   </div>
 
+  <!-- Detail modal -->
   <div id="detailModal" class="modal-overlay">
-    <div class="modal" style="text-align:left;">
+    <div class="modal" style="text-align:left; max-width:400px;">
       <h3 style="text-align:center; margin-bottom:1rem;">Booking Details</h3>
       <div id="detailContent" class="detail-grid"></div>
-      <div class="modal-actions" id="detailActions"></div>
+      <div class="modal-actions" id="detailActions" style="flex-wrap:wrap;"></div>
       <button class="btn btn-ghost btn-block" style="margin-top:0.6rem;" onclick="closeDetail()">Close</button>
     </div>
   </div>
@@ -326,7 +555,9 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, collection, doc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import {
+      getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC1irCeoCkqHknXhcO8-G9ba7BS5-3V2EE",
@@ -339,304 +570,785 @@
     };
 
     const ADMIN_EMAIL = "admin@pickleball.com";
-    const PRICE_PER_HOUR = 350;
+    const PRICE = 350;
+    const HOURS = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+    const COURT_NAMES = { A: "Court 1", B: "Court 2", C: "Court 3" };
+    const COURTS = { A: "Left Side", B: "Center", C: "Right Side" };
+    const courtName = c => COURT_NAMES[c] || `Court ${c}`;
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    const $ = id => document.getElementById(id);
+
     let bookingsCache = [];
+    let locks = {};
+    let ready = { b: false, l: false };
     let pendingAction = null;
 
-    onAuthStateChanged(auth, (user) => {
+    // Schedule selection state
+    let court = "A";
+    let date = null;
+    let start = null;
+    let dur = 1;
+    let stripStart = new Date();
+    let selectedBookingId = null; // when tapping an existing reserved slot
+
+    // —— Auth ——
+    onAuthStateChanged(auth, user => {
       if (user && user.email === ADMIN_EMAIL) {
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('app').classList.add('show');
-        startBookingsListener();
+        $("loginScreen").style.display = "none";
+        $("app").classList.add("show");
+        startListeners();
       } else {
-        document.getElementById('loginScreen').style.display = 'flex';
-        document.getElementById('app').classList.remove('show');
+        $("loginScreen").style.display = "flex";
+        $("app").classList.remove("show");
         if (user) {
           signOut(auth);
-          showLoginError('Only the admin account can access this portal.');
+          showLoginError("Only the admin account can access this portal.");
         }
       }
     });
 
     async function tryLogin() {
-      const email = document.getElementById('adminEmail').value.trim();
-      const pass = document.getElementById('adminPass').value;
-      const btn = document.getElementById('loginBtn');
-      document.getElementById('loginError').classList.remove('show');
-      if (!email || !pass) { showLoginError('Please enter email and password.'); return; }
-      btn.disabled = true; btn.textContent = 'Signing in...'; startLoading();
+      const email = $("adminEmail").value.trim();
+      const pass = $("adminPass").value;
+      const btn = $("loginBtn");
+      $("loginError").classList.remove("show");
+      if (!email || !pass) {
+        showLoginError("Please enter email and password.");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      startLoading();
       try {
         const cred = await signInWithEmailAndPassword(auth, email, pass);
         if (cred.user.email !== ADMIN_EMAIL) {
           await signOut(auth);
-          showLoginError('Only the registered admin email is allowed.');
+          showLoginError("Only the registered admin email is allowed.");
         }
       } catch (err) {
         console.error(err);
-        showLoginError('Invalid email or password.');
+        showLoginError("Invalid email or password.");
       } finally {
-        btn.disabled = false; btn.textContent = 'Sign In'; stopLoading();
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+        stopLoading();
       }
     }
 
     function showLoginError(msg) {
-      const el = document.getElementById('loginError');
-      el.textContent = msg; el.classList.add('show');
+      const el = $("loginError");
+      el.textContent = msg;
+      el.classList.add("show");
     }
 
-    async function logout() { await signOut(auth); }
+    async function logout() {
+      await signOut(auth);
+    }
 
-    document.getElementById('adminPass').addEventListener('keydown', e => {
-      if (e.key === 'Enter') tryLogin();
+    $("adminPass").addEventListener("keydown", e => {
+      if (e.key === "Enter") tryLogin();
     });
 
-    function startBookingsListener() {
-      onSnapshot(collection(db, 'bookings'), (snap) => {
-        bookingsCache = [];
-        snap.forEach(d => bookingsCache.push({ id: d.id, ...d.data() }));
-        refreshViews();
-      }, (err) => {
-        console.error('Listener error:', err);
-        showToast('Error loading bookings', 'error');
+    // —— Data listeners ——
+    function startListeners() {
+      onSnapshot(
+        collection(db, "bookings"),
+        snap => {
+          bookingsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          ready.b = true;
+          refreshAll();
+        },
+        err => {
+          console.error(err);
+          showToast("Error loading bookings", "error");
+        }
+      );
+
+      onSnapshot(
+        collection(db, "locks"),
+        snap => {
+          locks = {};
+          const now = Date.now();
+          snap.forEach(d => {
+            const x = d.data();
+            if (x.expires > now) locks[d.id] = x;
+          });
+          ready.l = true;
+          refreshSchedule();
+        },
+        err => {
+          console.error(err);
+        }
+      );
+    }
+
+    // —— Helpers ——
+    function startLoading() {
+      $("loadingBar").style.width = "70%";
+    }
+    function stopLoading() {
+      $("loadingBar").style.width = "100%";
+      setTimeout(() => {
+        $("loadingBar").style.width = "0%";
+      }, 300);
+    }
+
+    const fmt = d =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const pretty = s => {
+      if (!s) return "—";
+      const [y, m, d] = s.split("-");
+      return new Date(Number(y), Number(m) - 1, Number(d)).toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+    };
+    const hl = h => `${h % 12 || 12}:00 ${h >= 12 ? "PM" : "AM"}`;
+    const todayStr = () => fmt(new Date());
+    const peso = n => "₱" + Number(n).toLocaleString("en-PH");
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fbLink(fb) {
+      if (!fb) return "#";
+      if (fb.startsWith("http")) return fb;
+      if (fb.startsWith("@")) return "https://facebook.com/" + fb.slice(1);
+      if (fb.includes("facebook.com")) return "https://" + fb.replace(/^https?:\/\//, "");
+      return "https://facebook.com/" + fb;
+    }
+
+    function formatTime(ts) {
+      if (!ts) return "—";
+      return new Date(ts).toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
       });
     }
 
-    function startLoading() { document.getElementById('loadingBar').style.width = '70%'; }
-    function stopLoading() {
-      document.getElementById('loadingBar').style.width = '100%';
-      setTimeout(() => { document.getElementById('loadingBar').style.width = '0%'; }, 300);
+    /** Slot status: '' open | 'b' booked | 'l' locked | 'p' past */
+    function state(c, d, h) {
+      const n = new Date();
+      if (d === fmt(n) && h <= n.getHours()) return "p";
+      if (
+        bookingsCache.some(
+          b =>
+            b.court === c &&
+            b.date === d &&
+            b.status !== "cancelled" &&
+            h >= b.start &&
+            h < b.start + b.duration
+        )
+      )
+        return "b";
+      const key = `${c}_${d}_${h}`;
+      const l = locks[key];
+      return l && l.expires > Date.now() ? "l" : "";
     }
 
-    function hourLabel(h) {
-      const ampm = h >= 12 ? 'PM' : 'AM';
-      const hr = h % 12 || 12;
-      return hr + ':00 ' + ampm;
-    }
-    function formatDisplayDate(dateStr) {
-      if (!dateStr) return '—';
-      const [y, m, d] = dateStr.split('-');
-      return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-    }
-    function formatTime(ts) {
-      if (!ts) return '—';
-      return new Date(ts).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-    }
-    function todayStr() { return new Date().toISOString().slice(0, 10); }
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-    function fbLink(fb) {
-      if (!fb) return '#';
-      if (fb.startsWith('http')) return fb;
-      if (fb.startsWith('@')) return 'https://facebook.com/' + fb.slice(1);
-      if (fb.includes('facebook.com')) return 'https://' + fb.replace(/^https?:\/\//, '');
-      return 'https://facebook.com/' + fb;
+    function openCount(c, d) {
+      return HOURS.filter(h => !state(c, d, h)).length;
     }
 
+    function fits(s, d) {
+      if (!date || s === null || s + d > 22) return false;
+      for (let h = s; h < s + d; h++) {
+        if (state(court, date, h)) return false;
+      }
+      return true;
+    }
+
+    function bookingAt(c, d, h) {
+      return bookingsCache.find(
+        b =>
+          b.court === c &&
+          b.date === d &&
+          b.status !== "cancelled" &&
+          h >= b.start &&
+          h < b.start + b.duration
+      );
+    }
+
+    // —— Schedule UI ——
+    $("courts").innerHTML = Object.entries(COURTS)
+      .map(
+        ([k, v]) =>
+          `<button type="button" class="court${k === "A" ? " on" : ""}" data-c="${k}" onclick="selectCourt('${k}')">
+            <b>${courtName(k)}</b><small>${v}</small>
+          </button>`
+      )
+      .join("");
+
+    function selectCourt(c) {
+      court = c;
+      start = null;
+      selectedBookingId = null;
+      document.querySelectorAll(".court").forEach(t => t.classList.toggle("on", t.dataset.c === c));
+      renderStrip();
+      renderSlots();
+      renderDur();
+      updateBar();
+    }
+
+    function renderStrip() {
+      const el = $("strip");
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      el.innerHTML = "";
+      for (let i = 0; i < 14; i++) {
+        const d = new Date(stripStart);
+        d.setDate(d.getDate() + i);
+        if (d < today) continue;
+        const s = fmt(d);
+        const b = document.createElement("button");
+        b.type = "button";
+        let dot = "";
+        if (ready.b && ready.l) {
+          const o = openCount(court, s);
+          dot = o === 0 ? "r" : o <= 4 ? "y" : "g";
+        }
+        b.className = "dc" + (s === date ? " sel" : "");
+        b.innerHTML = `<small>${s === todayStr() ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" })}</small><b>${d.getDate()}</b><i class="dot ${dot}"></i>`;
+        b.onclick = () => pickDate(s);
+        el.appendChild(b);
+      }
+    }
+
+    function pickDate(s) {
+      date = s;
+      start = null;
+      selectedBookingId = null;
+      renderStrip();
+      renderSlots();
+      renderDur();
+      updateBar();
+      const sel = document.querySelector(".dc.sel");
+      if (sel) sel.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    }
+
+    function quick(k) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      stripStart = new Date(d);
+      if (k === "tom") d.setDate(d.getDate() + 1);
+      if (k === "wknd") {
+        const w = d.getDay();
+        if (w !== 0 && w !== 6) d.setDate(d.getDate() + (6 - w));
+      }
+      pickDate(fmt(d));
+    }
+
+    $("dp").min = todayStr();
+    $("dp").onchange = e => {
+      if (!e.target.value) return;
+      const [y, m, d] = e.target.value.split("-");
+      stripStart = new Date(Number(y), Number(m) - 1, Number(d));
+      pickDate(e.target.value);
+    };
+
+    function nextAvail() {
+      if (!(ready.b && ready.l)) {
+        showToast("Checking availability…", "error");
+        return;
+      }
+      const t = new Date();
+      t.setHours(0, 0, 0, 0);
+      for (let i = 0; i < 14; i++) {
+        const d = new Date(t);
+        d.setDate(d.getDate() + i);
+        const s = fmt(d);
+        const h = HOURS.find(hh => !state(court, s, hh));
+        if (h !== undefined) {
+          stripStart = t;
+          pickDate(s);
+          pickSlot(h);
+          $("slotsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+      }
+      showToast(`No openings for ${courtName(court)} in the next 14 days`, "error");
+    }
+
+    function renderSlots() {
+      const sec = $("slotsSection");
+      if (!date) {
+        sec.style.display = "none";
+        return;
+      }
+      sec.style.display = "block";
+      $("slotsTitle").textContent = `${courtName(court)} • ${pretty(date)}`;
+      const g = $("sg");
+
+      if (!(ready.b && ready.l)) {
+        g.innerHTML = '<div class="slot sk"></div>'.repeat(12);
+        $("hint").textContent = "Checking availability…";
+        return;
+      }
+
+      const open = openCount(court, date);
+      const bk = bookingsCache.filter(
+        b => b.court === court && b.date === date && b.status !== "cancelled"
+      ).length;
+      $("hint").textContent =
+        open === 0
+          ? "Fully booked — tap a reserved slot to manage, or ⚡ Next open"
+          : open <= 4
+            ? `🔥 Only ${open} slot${open > 1 ? "s" : ""} left · ${bk} booking${bk !== 1 ? "s" : ""}`
+            : `${open} slots open · ${bk} booking${bk !== 1 ? "s" : ""}`;
+
+      g.innerHTML = "";
+      HOURS.forEach(h => {
+        const st = state(court, date, h);
+        const e = document.createElement("button");
+        e.type = "button";
+        const inR = start !== null && h >= start && h < start + dur;
+        e.className = "slot" + (st ? " " + st : "") + (inR ? " sel" : "");
+        e.textContent = hl(h);
+
+        if (st === "p") {
+          e.disabled = true;
+        } else if (st === "b") {
+          e.onclick = () => {
+            const b = bookingAt(court, date, h);
+            if (b) showDetail(b.id);
+          };
+        } else if (st === "l") {
+          e.onclick = () => {
+            showToast("Soft lock active (customer may be booking)", "error");
+          };
+        } else {
+          e.onclick = () => pickSlot(h);
+        }
+        g.appendChild(e);
+      });
+    }
+
+    function pickSlot(h) {
+      start = h;
+      selectedBookingId = null;
+      while (dur > 1 && !fits(h, dur)) dur--;
+      renderSlots();
+      renderDur();
+      updateBar();
+    }
+
+    function renderDur() {
+      const r = $("durRow");
+      if (start === null) {
+        r.style.display = "none";
+        return;
+      }
+      r.style.display = "flex";
+      r.innerHTML = [1, 2, 3, 4]
+        .map(
+          d =>
+            `<button type="button" class="chip${d === dur ? " on" : ""}" ${fits(start, d) ? "" : "disabled"} onclick="setDur(${d})">${d}h</button>`
+        )
+        .join("");
+    }
+
+    function setDur(d) {
+      dur = d;
+      renderSlots();
+      renderDur();
+      updateBar();
+    }
+
+    function updateBar() {
+      const bar = $("scheduleBar");
+      if (start === null || !date) {
+        bar.classList.remove("show");
+        return;
+      }
+      $("barInfo").textContent = `${courtName(court)} • ${pretty(date)}`;
+      $("barTime").textContent = `${hl(start)} – ${hl(start + dur)} · ${peso(dur * PRICE)}`;
+      bar.classList.add("show");
+    }
+
+    function refreshSchedule() {
+      renderStrip();
+      renderSlots();
+      renderDur();
+      updateBar();
+    }
+
+    // —— Reserve sheet ——
+    function openReserveSheet() {
+      if (!date || start === null) {
+        showToast("Select court, date and time first", "error");
+        return;
+      }
+      if (!fits(start, dur)) {
+        showToast("This range is no longer available", "error");
+        return;
+      }
+      $("reserveSum").innerHTML = `${courtName(court)} • ${pretty(date)}<br>${hl(start)} – ${hl(start + dur)} (${dur}h) · ${peso(dur * PRICE)}`;
+      $("reserveNote").value = "";
+      $("reserveName").value = "";
+      $("reservePhone").value = "";
+      $("reserveError").classList.remove("show");
+      $("reserveSheet").classList.add("open");
+    }
+
+    function closeReserveSheet() {
+      $("reserveSheet").classList.remove("open");
+    }
+
+    async function submitReserve() {
+      if (!date || start === null || !fits(start, dur)) {
+        showReserveErr("This time slot is no longer available. Choose another.");
+        return;
+      }
+      const note = $("reserveNote").value.trim();
+      const name = $("reserveName").value.trim();
+      const phone = $("reservePhone").value.trim();
+
+      const btn = $("reserveBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving…";
+      startLoading();
+
+      try {
+        await addDoc(collection(db, "bookings"), {
+          court,
+          date,
+          start,
+          duration: dur,
+          status: "confirmed",
+          source: "admin",
+          note: note || "",
+          name: name || "Admin reservation",
+          phone: phone || "",
+          fb: "",
+          createdAt: Date.now(),
+          confirmedAt: Date.now(),
+          createdBy: "admin"
+        });
+        showToast("Marked as reserved ✓", "success");
+        closeReserveSheet();
+        start = null;
+        selectedBookingId = null;
+        renderSlots();
+        renderDur();
+        updateBar();
+      } catch (err) {
+        console.error(err);
+        showReserveErr("Failed to save. Check connection and try again.");
+        showToast("Failed to reserve", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✓ Mark reserved";
+        stopLoading();
+      }
+    }
+
+    function showReserveErr(msg) {
+      const el = $("reserveError");
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    // —— List views (dashboard, bookings, pending, today) ——
     function bookingCardHTML(b) {
-      const total = (b.duration || 1) * PRICE_PER_HOUR;
+      const total = (b.duration || 1) * PRICE;
       const end = (b.start || 0) + (b.duration || 1);
-      return '<div class="booking-card ' + (b.status || 'pending') + '" data-id="' + b.id + '">' +
-        '<div class="row1"><span class="court-badge">Court ' + b.court + '</span>' +
-        '<span class="status-badge ' + (b.status || 'pending') + '">' + (b.status || 'pending') + '</span></div>' +
-        '<div class="meta"><strong>' + formatDisplayDate(b.date) + '</strong> · ' +
-        hourLabel(b.start) + ' – ' + hourLabel(end) + ' (' + b.duration + 'h · ₱' + total.toLocaleString() + ')</div>' +
-        '<div class="contact"><strong>' + escapeHtml(b.name) + '</strong><br>📱 ' + escapeHtml(b.phone) +
-        ' · <a href="' + fbLink(b.fb) + '" target="_blank" rel="noopener">FB: ' + escapeHtml(b.fb) + '</a></div>' +
-        '<div class="actions">' +
-        '<button class="btn btn-ghost btn-sm" onclick="showDetail(\'' + b.id + '\')">Details</button>' +
-        (b.status === 'pending' ?
-          '<button class="btn btn-success btn-sm" onclick="confirmBooking(\'' + b.id + '\')">✓ Confirm</button>' +
-          '<button class="btn btn-danger btn-sm" onclick="askCancel(\'' + b.id + '\')">Remove</button>' : '') +
-        (b.status === 'confirmed' ?
-          '<button class="btn btn-danger btn-sm" onclick="askCancel(\'' + b.id + '\')">Cancel</button>' : '') +
-        (b.status === 'cancelled' ?
-          '<button class="btn btn-ghost btn-sm" onclick="askDelete(\'' + b.id + '\')">Delete permanently</button>' : '') +
-        '</div></div>';
+      const noteHtml = b.note
+        ? `<div class="note-line">📝 ${escapeHtml(b.note)}</div>`
+        : "";
+      return (
+        `<div class="booking-card ${b.status || "pending"}" data-id="${b.id}">` +
+        `<div class="row1"><span class="court-badge">${courtName(b.court)}</span>` +
+        `<span class="status-badge ${b.status || "pending"}">${b.status || "pending"}</span></div>` +
+        `<div class="meta"><strong>${pretty(b.date)}</strong> · ${hl(b.start)} – ${hl(end)} (${b.duration}h · ${peso(total)})</div>` +
+        `<div class="contact"><strong>${escapeHtml(b.name || "—")}</strong>` +
+        (b.phone ? `<br>📱 ${escapeHtml(b.phone)}` : "") +
+        (b.fb
+          ? ` · <a href="${fbLink(b.fb)}" target="_blank" rel="noopener">FB: ${escapeHtml(b.fb)}</a>`
+          : "") +
+        (b.source === "admin" ? ` · <em>admin</em>` : "") +
+        `</div>${noteHtml}` +
+        `<div class="actions">` +
+        `<button class="btn btn-ghost btn-sm" onclick="showDetail('${b.id}')">Details</button>` +
+        (b.status === "pending"
+          ? `<button class="btn btn-success btn-sm" onclick="confirmBooking('${b.id}')">✓ Confirm</button>` +
+            `<button class="btn btn-danger btn-sm" onclick="askCancel('${b.id}')">Remove</button>`
+          : "") +
+        (b.status === "confirmed"
+          ? `<button class="btn btn-danger btn-sm" onclick="askCancel('${b.id}')">Cancel</button>`
+          : "") +
+        (b.status === "cancelled"
+          ? `<button class="btn btn-ghost btn-sm" onclick="askDelete('${b.id}')">Delete permanently</button>`
+          : "") +
+        `</div></div>`
+      );
     }
 
     function renderDashboard() {
-      const pending = bookingsCache.filter(b => b.status === 'pending');
-      const confirmed = bookingsCache.filter(b => b.status === 'confirmed');
-      const todayBookings = bookingsCache.filter(b => b.date === todayStr() && b.status !== 'cancelled');
-      const revenue = confirmed.reduce((s, b) => s + (b.duration || 1) * PRICE_PER_HOUR, 0);
-      document.getElementById('statsGrid').innerHTML =
-        '<div class="stat-card pending"><div class="value">' + pending.length + '</div><div class="label">Pending</div></div>' +
-        '<div class="stat-card confirmed"><div class="value">' + confirmed.length + '</div><div class="label">Confirmed</div></div>' +
-        '<div class="stat-card"><div class="value">' + todayBookings.length + '</div><div class="label">Today</div></div>' +
-        '<div class="stat-card revenue"><div class="value">₱' + revenue.toLocaleString() + '</div><div class="label">Revenue (confirmed)</div></div>';
-      const quick = document.getElementById('pendingQuick');
+      const pending = bookingsCache.filter(b => b.status === "pending");
+      const confirmed = bookingsCache.filter(b => b.status === "confirmed");
+      const todayBookings = bookingsCache.filter(
+        b => b.date === todayStr() && b.status !== "cancelled"
+      );
+      const revenue = confirmed.reduce((s, b) => s + (b.duration || 1) * PRICE, 0);
+      $("statsGrid").innerHTML =
+        `<div class="stat-card pending"><div class="value">${pending.length}</div><div class="label">Pending</div></div>` +
+        `<div class="stat-card confirmed"><div class="value">${confirmed.length}</div><div class="label">Confirmed</div></div>` +
+        `<div class="stat-card"><div class="value">${todayBookings.length}</div><div class="label">Today</div></div>` +
+        `<div class="stat-card revenue"><div class="value">${peso(revenue)}</div><div class="label">Revenue (confirmed)</div></div>`;
+      const quick = $("pendingQuick");
       if (pending.length === 0) {
-        quick.innerHTML = '<div class="empty-state"><div class="icon">✓</div>No pending bookings. All clear!</div>';
+        quick.innerHTML =
+          '<div class="empty-state"><div class="icon">✓</div>No pending bookings. All clear!</div>';
       } else {
         pending.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        quick.innerHTML = pending.slice(0, 8).map(b => bookingCardHTML(b)).join('');
+        quick.innerHTML = pending.slice(0, 8).map(b => bookingCardHTML(b)).join("");
       }
     }
 
     function renderBookings() {
       let list = [...bookingsCache];
-      const status = document.getElementById('filterStatus').value;
-      const court = document.getElementById('filterCourt').value;
-      const date = document.getElementById('filterDate').value;
-      if (status !== 'all') list = list.filter(b => (b.status || 'pending') === status);
-      if (court !== 'all') list = list.filter(b => b.court === court);
-      if (date) list = list.filter(b => b.date === date);
+      const status = $("filterStatus").value;
+      const courtF = $("filterCourt").value;
+      const dateF = $("filterDate").value;
+      if (status !== "all") list = list.filter(b => (b.status || "pending") === status);
+      if (courtF !== "all") list = list.filter(b => b.court === courtF);
+      if (dateF) list = list.filter(b => b.date === dateF);
       list.sort((a, b) => (b.createdAt || b.paidAt || 0) - (a.createdAt || a.paidAt || 0));
-      const el = document.getElementById('bookingsList');
-      el.innerHTML = list.length === 0
-        ? '<div class="empty-state"><div class="icon">📭</div>No bookings match your filters.</div>'
-        : list.map(b => bookingCardHTML(b)).join('');
+      const el = $("bookingsList");
+      el.innerHTML =
+        list.length === 0
+          ? '<div class="empty-state"><div class="icon">📭</div>No bookings match your filters.</div>'
+          : list.map(b => bookingCardHTML(b)).join("");
     }
 
     function renderPending() {
-      const list = bookingsCache.filter(b => b.status === 'pending').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      const el = document.getElementById('pendingList');
-      el.innerHTML = list.length === 0
-        ? '<div class="empty-state"><div class="icon">✓</div>No pending bookings.</div>'
-        : list.map(b => bookingCardHTML(b)).join('');
+      const list = bookingsCache
+        .filter(b => b.status === "pending")
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const el = $("pendingList");
+      el.innerHTML =
+        list.length === 0
+          ? '<div class="empty-state"><div class="icon">✓</div>No pending bookings.</div>'
+          : list.map(b => bookingCardHTML(b)).join("");
     }
 
     function renderToday() {
-      const list = bookingsCache.filter(b => b.date === todayStr() && b.status !== 'cancelled').sort((a, b) => (a.start || 0) - (b.start || 0));
-      const el = document.getElementById('todayList');
-      el.innerHTML = list.length === 0
-        ? '<div class="empty-state"><div class="icon">🌤</div>No bookings for today yet.</div>'
-        : list.map(b => bookingCardHTML(b)).join('');
+      const list = bookingsCache
+        .filter(b => b.date === todayStr() && b.status !== "cancelled")
+        .sort((a, b) => (a.start || 0) - (b.start || 0));
+      const el = $("todayList");
+      el.innerHTML =
+        list.length === 0
+          ? '<div class="empty-state"><div class="icon">🌤</div>No bookings for today yet.</div>'
+          : list.map(b => bookingCardHTML(b)).join("");
     }
 
-    function refreshViews() { renderDashboard(); renderBookings(); renderPending(); renderToday(); }
+    function refreshAll() {
+      refreshSchedule();
+      renderDashboard();
+      renderBookings();
+      renderPending();
+      renderToday();
+    }
+
     function clearFilters() {
-      document.getElementById('filterStatus').value = 'all';
-      document.getElementById('filterCourt').value = 'all';
-      document.getElementById('filterDate').value = '';
+      $("filterStatus").value = "all";
+      $("filterCourt").value = "all";
+      $("filterDate").value = "";
       renderBookings();
     }
 
+    // —— Actions ——
     async function confirmBooking(id) {
       startLoading();
       try {
-        await updateDoc(doc(db, 'bookings', id), { status: 'confirmed', confirmedAt: Date.now() });
-        showToast('Booking confirmed ✓', 'success');
+        await updateDoc(doc(db, "bookings", id), {
+          status: "confirmed",
+          confirmedAt: Date.now()
+        });
+        showToast("Booking confirmed ✓", "success");
         closeDetail();
-      } catch (err) { console.error(err); showToast('Failed to confirm', 'error'); }
-      finally { stopLoading(); }
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to confirm", "error");
+      } finally {
+        stopLoading();
+      }
     }
 
     function askCancel(id) {
-      pendingAction = { type: 'cancel', id };
-      document.getElementById('modalTitle').textContent = 'Cancel Booking?';
-      document.getElementById('modalMessage').textContent = 'This will free the time slot on the public website. The customer will no longer have a reservation.';
-      const btn = document.getElementById('modalConfirmBtn');
-      btn.className = 'btn btn-danger'; btn.textContent = 'Yes, Cancel'; btn.onclick = doPendingAction;
-      document.getElementById('actionModal').classList.add('show');
+      pendingAction = { type: "cancel", id };
+      $("modalTitle").textContent = "Cancel Booking?";
+      $("modalMessage").textContent =
+        "This will free the time slot on the public website. The reservation will be marked cancelled.";
+      const btn = $("modalConfirmBtn");
+      btn.className = "btn btn-danger";
+      btn.textContent = "Yes, Cancel";
+      btn.onclick = doPendingAction;
+      $("actionModal").classList.add("show");
     }
 
     function askDelete(id) {
-      pendingAction = { type: 'delete', id };
-      document.getElementById('modalTitle').textContent = 'Delete Permanently?';
-      document.getElementById('modalMessage').textContent = 'This cannot be undone. The record will be removed completely.';
-      const btn = document.getElementById('modalConfirmBtn');
-      btn.className = 'btn btn-danger'; btn.textContent = 'Delete'; btn.onclick = doPendingAction;
-      document.getElementById('actionModal').classList.add('show');
+      pendingAction = { type: "delete", id };
+      $("modalTitle").textContent = "Delete Permanently?";
+      $("modalMessage").textContent = "This cannot be undone. The record will be removed completely.";
+      const btn = $("modalConfirmBtn");
+      btn.className = "btn btn-danger";
+      btn.textContent = "Delete";
+      btn.onclick = doPendingAction;
+      $("actionModal").classList.add("show");
     }
 
     async function doPendingAction() {
       if (!pendingAction) return;
       startLoading();
       try {
-        if (pendingAction.type === 'cancel') {
-          await updateDoc(doc(db, 'bookings', pendingAction.id), { status: 'cancelled', cancelledAt: Date.now() });
-          showToast('Booking cancelled – slot freed', 'success');
-        } else if (pendingAction.type === 'delete') {
-          await deleteDoc(doc(db, 'bookings', pendingAction.id));
-          showToast('Booking deleted', 'success');
+        if (pendingAction.type === "cancel") {
+          await updateDoc(doc(db, "bookings", pendingAction.id), {
+            status: "cancelled",
+            cancelledAt: Date.now()
+          });
+          showToast("Booking cancelled – slot freed", "success");
+        } else if (pendingAction.type === "delete") {
+          await deleteDoc(doc(db, "bookings", pendingAction.id));
+          showToast("Booking deleted", "success");
         }
-        closeModal(); closeDetail();
-      } catch (err) { console.error(err); showToast('Action failed', 'error'); }
-      finally { stopLoading(); }
+        closeModal();
+        closeDetail();
+      } catch (err) {
+        console.error(err);
+        showToast("Action failed", "error");
+      } finally {
+        stopLoading();
+      }
     }
 
-    function closeModal() { document.getElementById('actionModal').classList.remove('show'); pendingAction = null; }
+    function closeModal() {
+      $("actionModal").classList.remove("show");
+      pendingAction = null;
+    }
 
     function showDetail(id) {
       const b = bookingsCache.find(x => x.id === id);
       if (!b) return;
-      const total = (b.duration || 1) * PRICE_PER_HOUR;
+      const total = (b.duration || 1) * PRICE;
       const end = (b.start || 0) + (b.duration || 1);
-      document.getElementById('detailContent').innerHTML =
-        '<div class="d-row"><span class="d-label">Status</span><span class="d-value"><span class="status-badge ' + b.status + '">' + b.status + '</span></span></div>' +
-        '<div class="d-row"><span class="d-label">Court</span><span class="d-value">Court ' + b.court + '</span></div>' +
-        '<div class="d-row"><span class="d-label">Date</span><span class="d-value">' + formatDisplayDate(b.date) + '</span></div>' +
-        '<div class="d-row"><span class="d-label">Time</span><span class="d-value">' + hourLabel(b.start) + ' – ' + hourLabel(end) + '</span></div>' +
-        '<div class="d-row"><span class="d-label">Duration</span><span class="d-value">' + b.duration + ' hour(s)</span></div>' +
-        '<div class="d-row"><span class="d-label">Amount</span><span class="d-value">₱' + total.toLocaleString() + '</span></div>' +
-        '<div class="d-row"><span class="d-label">Name</span><span class="d-value">' + escapeHtml(b.name) + '</span></div>' +
-        '<div class="d-row"><span class="d-label">Phone</span><span class="d-value">' + escapeHtml(b.phone) + '</span></div>' +
-        '<div class="d-row"><span class="d-label">Facebook</span><span class="d-value"><a href="' + fbLink(b.fb) + '" target="_blank">' + escapeHtml(b.fb) + '</a></span></div>' +
-        '<div class="d-row"><span class="d-label">Booked at</span><span class="d-value">' + formatTime(b.createdAt || b.paidAt) + '</span></div>' +
-        (b.confirmedAt ? '<div class="d-row"><span class="d-label">Confirmed</span><span class="d-value">' + formatTime(b.confirmedAt) + '</span></div>' : '') +
-        (b.cancelledAt ? '<div class="d-row"><span class="d-label">Cancelled</span><span class="d-value">' + formatTime(b.cancelledAt) + '</span></div>' : '') +
-        '<div class="d-row"><span class="d-label">ID</span><span class="d-value" style="font-size:0.75rem;">' + b.id + '</span></div>';
-      const actions = document.getElementById('detailActions');
-      let html = '';
-      if (b.status === 'pending') {
-        html += '<button class="btn btn-success" onclick="confirmBooking(\'' + b.id + '\')">✓ Confirm</button>';
-        html += '<button class="btn btn-danger" onclick="askCancel(\'' + b.id + '\')">Remove</button>';
-      } else if (b.status === 'confirmed') {
-        html += '<button class="btn btn-danger" onclick="askCancel(\'' + b.id + '\')">Cancel Booking</button>';
-      } else if (b.status === 'cancelled') {
-        html += '<button class="btn btn-danger" onclick="askDelete(\'' + b.id + '\')">Delete Permanently</button>';
+      $("detailContent").innerHTML =
+        `<div class="d-row"><span class="d-label">Status</span><span class="d-value"><span class="status-badge ${b.status}">${b.status}</span></span></div>` +
+        `<div class="d-row"><span class="d-label">Court</span><span class="d-value">${courtName(b.court)}</span></div>` +
+        `<div class="d-row"><span class="d-label">Date</span><span class="d-value">${pretty(b.date)}</span></div>` +
+        `<div class="d-row"><span class="d-label">Time</span><span class="d-value">${hl(b.start)} – ${hl(end)}</span></div>` +
+        `<div class="d-row"><span class="d-label">Duration</span><span class="d-value">${b.duration} hour(s)</span></div>` +
+        `<div class="d-row"><span class="d-label">Amount</span><span class="d-value">${peso(total)}</span></div>` +
+        `<div class="d-row"><span class="d-label">Name</span><span class="d-value">${escapeHtml(b.name || "—")}</span></div>` +
+        `<div class="d-row"><span class="d-label">Phone</span><span class="d-value">${escapeHtml(b.phone || "—")}</span></div>` +
+        `<div class="d-row"><span class="d-label">Facebook</span><span class="d-value">${
+          b.fb
+            ? `<a href="${fbLink(b.fb)}" target="_blank">${escapeHtml(b.fb)}</a>`
+            : "—"
+        }</span></div>` +
+        (b.note
+          ? `<div class="d-row"><span class="d-label">Note</span><span class="d-value">${escapeHtml(b.note)}</span></div>`
+          : "") +
+        `<div class="d-row"><span class="d-label">Source</span><span class="d-value">${b.source === "admin" ? "Admin" : "Public / other"}</span></div>` +
+        `<div class="d-row"><span class="d-label">Booked at</span><span class="d-value">${formatTime(b.createdAt || b.paidAt)}</span></div>` +
+        (b.confirmedAt
+          ? `<div class="d-row"><span class="d-label">Confirmed</span><span class="d-value">${formatTime(b.confirmedAt)}</span></div>`
+          : "") +
+        (b.cancelledAt
+          ? `<div class="d-row"><span class="d-label">Cancelled</span><span class="d-value">${formatTime(b.cancelledAt)}</span></div>`
+          : "") +
+        `<div class="d-row"><span class="d-label">ID</span><span class="d-value" style="font-size:0.75rem;">${b.id}</span></div>`;
+
+      const actions = $("detailActions");
+      let html = "";
+      if (b.status === "pending") {
+        html += `<button class="btn btn-success" onclick="confirmBooking('${b.id}')">✓ Confirm</button>`;
+        html += `<button class="btn btn-danger" onclick="askCancel('${b.id}')">Remove</button>`;
+      } else if (b.status === "confirmed") {
+        html += `<button class="btn btn-danger" onclick="askCancel('${b.id}')">Cancel Booking</button>`;
+      } else if (b.status === "cancelled") {
+        html += `<button class="btn btn-danger" onclick="askDelete('${b.id}')">Delete Permanently</button>`;
       }
       actions.innerHTML = html;
-      document.getElementById('detailModal').classList.add('show');
+      $("detailModal").classList.add("show");
     }
 
-    function closeDetail() { document.getElementById('detailModal').classList.remove('show'); }
+    function closeDetail() {
+      $("detailModal").classList.remove("show");
+    }
+
+    // —— Nav ——
     function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('open');
-      document.getElementById('sidebarOverlay').classList.toggle('show');
+      $("sidebar").classList.toggle("open");
+      $("sidebarOverlay").classList.toggle("show");
     }
     function closeSidebar() {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('sidebarOverlay').classList.remove('show');
+      $("sidebar").classList.remove("open");
+      $("sidebarOverlay").classList.remove("show");
     }
     function navTo(page) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + page).classList.add('active');
-      document.querySelectorAll('.sidebar a').forEach(a => a.classList.toggle('active', a.dataset.page === page));
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      $("page-" + page).classList.add("active");
+      document
+        .querySelectorAll(".sidebar a")
+        .forEach(a => a.classList.toggle("active", a.dataset.page === page));
       closeSidebar();
-      if (page === 'dashboard') renderDashboard();
-      if (page === 'bookings') renderBookings();
-      if (page === 'pending') renderPending();
-      if (page === 'today') renderToday();
-    }
-    function showToast(msg, type) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.className = 'toast ' + (type || 'success') + ' show';
-      setTimeout(() => t.classList.remove('show'), 2800);
+      if (page === "schedule") refreshSchedule();
+      if (page === "dashboard") renderDashboard();
+      if (page === "bookings") renderBookings();
+      if (page === "pending") renderPending();
+      if (page === "today") renderToday();
     }
 
-    window.tryLogin = tryLogin;
-    window.logout = logout;
-    window.toggleSidebar = toggleSidebar;
-    window.closeSidebar = closeSidebar;
-    window.navTo = navTo;
-    window.refreshViews = refreshViews;
-    window.clearFilters = clearFilters;
-    window.confirmBooking = confirmBooking;
-    window.askCancel = askCancel;
-    window.askDelete = askDelete;
-    window.doPendingAction = doPendingAction;
-    window.closeModal = closeModal;
-    window.showDetail = showDetail;
-    window.closeDetail = closeDetail;
+    function showToast(msg, type) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.className = "toast " + (type || "success") + " show";
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    // —— Init schedule on first paint after auth ——
+    pickDate(todayStr());
+
+    // Expose for inline handlers
+    Object.assign(window, {
+      tryLogin,
+      logout,
+      toggleSidebar,
+      closeSidebar,
+      navTo,
+      refreshAll,
+      clearFilters,
+      selectCourt,
+      quick,
+      nextAvail,
+      setDur,
+      openReserveSheet,
+      closeReserveSheet,
+      submitReserve,
+      confirmBooking,
+      askCancel,
+      askDelete,
+      doPendingAction,
+      closeModal,
+      showDetail,
+      closeDetail
+    });
   </script>
 </body>
 </html>
