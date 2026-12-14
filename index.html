@@ -8,7 +8,6 @@
     :root {
       --green: #1a7a3a;
       --green-dark: #0f4d24;
-      --green-light: #2d9e52;
       --yellow: #f5d76e;
       --yellow-bright: #ffe566;
       --bg: #0b1f12;
@@ -24,9 +23,7 @@
       --shadow: 0 6px 24px rgba(0,0,0,0.3);
       --sidebar-w: 240px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
@@ -35,8 +32,6 @@
       min-height: 100dvh;
       -webkit-tap-highlight-color: transparent;
     }
-
-    /* ========== LOGIN ========== */
     .login-screen {
       min-height: 100dvh;
       display: flex;
@@ -64,11 +59,7 @@
       background-clip: text;
       margin-bottom: 0.3rem;
     }
-    .login-card .sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.8rem;
-    }
+    .login-card .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.8rem; }
     .login-card input {
       width: 100%;
       padding: 0.9rem 1rem;
@@ -77,431 +68,179 @@
       background: #0f1f15;
       color: var(--text);
       font-size: 1rem;
-      margin-bottom: 1rem;
-    }
-    .login-card input:focus {
-      outline: none;
-      border-color: var(--yellow);
-    }
-    .login-error {
-      color: #ff8a7a;
-      font-size: 0.85rem;
       margin-bottom: 0.8rem;
-      display: none;
     }
+    .login-card input:focus { outline: none; border-color: var(--yellow); }
+    .login-error { color: #ff8a7a; font-size: 0.85rem; margin-bottom: 0.8rem; display: none; }
     .login-error.show { display: block; }
-
-    /* ========== APP LAYOUT ========== */
-    .app {
-      display: none;
-      min-height: 100dvh;
-    }
+    .app { display: none; min-height: 100dvh; }
     .app.show { display: flex; flex-direction: column; }
-
-    /* Top bar (mobile) */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1rem;
-      background: var(--card);
-      border-bottom: 1px solid #1e3a28;
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 1rem; background: var(--card); border-bottom: 1px solid #1e3a28;
+      position: sticky; top: 0; z-index: 50;
     }
-    .topbar .brand {
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--yellow-bright);
-    }
-    .topbar .menu-btn {
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 1.4rem;
-      cursor: pointer;
-      padding: 0.3rem;
-    }
-
-    /* Sidebar */
+    .topbar .brand { font-weight: 800; font-size: 1.1rem; color: var(--yellow-bright); }
+    .topbar .menu-btn { background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; padding: 0.3rem; }
     .sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: var(--sidebar-w);
-      height: 100%;
-      background: var(--card);
-      border-right: 1px solid #1e3a28;
-      padding: 1.5rem 0;
-      z-index: 100;
-      transform: translateX(-100%);
-      transition: transform 0.25s ease;
-      display: flex;
-      flex-direction: column;
+      position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100%;
+      background: var(--card); border-right: 1px solid #1e3a28; padding: 1.5rem 0;
+      z-index: 100; transform: translateX(-100%); transition: transform 0.25s ease;
+      display: flex; flex-direction: column;
     }
     .sidebar.open { transform: translateX(0); }
     .sidebar .side-brand {
-      padding: 0 1.2rem 1.5rem;
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: var(--yellow-bright);
-      border-bottom: 1px solid #1e3a28;
-      margin-bottom: 1rem;
+      padding: 0 1.2rem 1.5rem; font-size: 1.3rem; font-weight: 900;
+      color: var(--yellow-bright); border-bottom: 1px solid #1e3a28; margin-bottom: 1rem;
     }
     .sidebar nav { flex: 1; }
     .sidebar a {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      padding: 0.85rem 1.2rem;
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.15s;
-      border-left: 3px solid transparent;
+      display: flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1.2rem;
+      color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      transition: all 0.15s; border-left: 3px solid transparent;
     }
     .sidebar a:hover, .sidebar a.active {
-      background: rgba(245,215,110,0.08);
-      color: var(--yellow-bright);
-      border-left-color: var(--yellow);
+      background: rgba(245,215,110,0.08); color: var(--yellow-bright); border-left-color: var(--yellow);
     }
-    .sidebar .logout {
-      margin-top: auto;
-      padding: 1rem 1.2rem;
-      border-top: 1px solid #1e3a28;
-    }
+    .sidebar .logout { margin-top: auto; padding: 1rem 1.2rem; border-top: 1px solid #1e3a28; }
     .sidebar .logout button {
-      width: 100%;
-      background: transparent;
-      border: 1.5px solid var(--muted);
-      color: var(--muted);
-      padding: 0.7rem;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
+      width: 100%; background: transparent; border: 1.5px solid var(--muted);
+      color: var(--muted); padding: 0.7rem; border-radius: 8px; font-weight: 600; cursor: pointer;
     }
-    .sidebar .logout button:hover {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-
-    .overlay-sidebar {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 90;
-      display: none;
-    }
+    .sidebar .logout button:hover { border-color: var(--danger); color: var(--danger); }
+    .overlay-sidebar { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 90; display: none; }
     .overlay-sidebar.show { display: block; }
-
-    /* Main content */
-    .main {
-      flex: 1;
-      padding: 1.2rem 1rem 2rem;
-      max-width: 1100px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
+    .main { flex: 1; padding: 1.2rem 1rem 2rem; max-width: 1100px; width: 100%; margin: 0 auto; }
     @media (min-width: 900px) {
       .topbar .menu-btn { display: none; }
-      .sidebar {
-        transform: translateX(0);
-        position: fixed;
-      }
+      .sidebar { transform: translateX(0); position: fixed; }
       .app { flex-direction: row; }
-      .main {
-        margin-left: var(--sidebar-w);
-        padding: 1.5rem 1.8rem 2.5rem;
-      }
+      .main { margin-left: var(--sidebar-w); padding: 1.5rem 1.8rem 2.5rem; }
       .overlay-sidebar { display: none !important; }
     }
-
-    /* Page sections */
     .page { display: none; }
     .page.active { display: block; }
-
     .page-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      margin-bottom: 1.4rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.8rem; margin-bottom: 1.4rem;
     }
-    .page-header h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
-
-    /* Stats cards */
+    .page-header h1 { font-size: 1.45rem; font-weight: 800; }
     .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.8rem;
-      margin-bottom: 1.6rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.8rem; margin-bottom: 1.6rem;
     }
     .stat-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 1.1rem 1rem;
-      text-align: center;
-      box-shadow: var(--shadow);
+      background: var(--card); border-radius: var(--radius); padding: 1.1rem 1rem;
+      text-align: center; box-shadow: var(--shadow);
     }
-    .stat-card .value {
-      font-size: 1.7rem;
-      font-weight: 800;
-      color: var(--yellow-bright);
-      line-height: 1.1;
-    }
-    .stat-card .label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-top: 0.25rem;
-    }
+    .stat-card .value { font-size: 1.7rem; font-weight: 800; color: var(--yellow-bright); line-height: 1.1; }
+    .stat-card .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.25rem; }
     .stat-card.pending .value { color: var(--warning); }
     .stat-card.confirmed .value { color: var(--success); }
     .stat-card.revenue .value { color: #7ddea0; }
-
-    /* Filters */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.2rem;
-      align-items: center;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem; align-items: center; }
     .filters select, .filters input {
-      padding: 0.6rem 0.85rem;
-      border-radius: 8px;
-      border: 2px solid #2a3f30;
-      background: #0f1f15;
-      color: var(--text);
-      font-size: 0.9rem;
+      padding: 0.6rem 0.85rem; border-radius: 8px; border: 2px solid #2a3f30;
+      background: #0f1f15; color: var(--text); font-size: 0.9rem;
     }
-    .filters select:focus, .filters input:focus {
-      outline: none;
-      border-color: var(--yellow);
-    }
-
-    /* Booking cards / table */
-    .booking-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
+    .filters select:focus, .filters input:focus { outline: none; border-color: var(--yellow); }
+    .booking-list { display: flex; flex-direction: column; gap: 0.7rem; }
     .booking-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 1rem 1.1rem;
-      box-shadow: var(--shadow);
-      border-left: 4px solid transparent;
-      transition: background 0.15s;
+      background: var(--card); border-radius: var(--radius); padding: 1rem 1.1rem;
+      box-shadow: var(--shadow); border-left: 4px solid transparent;
     }
     .booking-card.pending { border-left-color: var(--warning); }
     .booking-card.confirmed { border-left-color: var(--success); }
     .booking-card.cancelled { border-left-color: #555; opacity: 0.65; }
-
-    .booking-card .row1 {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.4rem;
-      margin-bottom: 0.5rem;
-    }
+    .booking-card .row1 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.5rem; }
     .booking-card .court-badge {
-      background: var(--green);
-      color: var(--yellow);
-      font-weight: 800;
-      padding: 0.15rem 0.5rem;
-      border-radius: 5px;
-      font-size: 0.8rem;
+      background: var(--green); color: var(--yellow); font-weight: 800;
+      padding: 0.15rem 0.5rem; border-radius: 5px; font-size: 0.8rem;
     }
     .booking-card .status-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.2rem 0.55rem;
-      border-radius: 20px;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 0.2rem 0.55rem; border-radius: 20px;
     }
     .status-badge.pending { background: rgba(243,156,18,0.2); color: #f5c26b; }
     .status-badge.confirmed { background: rgba(39,174,96,0.2); color: #7ddea0; }
     .status-badge.cancelled { background: rgba(100,100,100,0.3); color: #aaa; }
-
-    .booking-card .meta {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-    }
+    .booking-card .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.35rem; }
     .booking-card .meta strong { color: var(--text); }
-    .booking-card .contact {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 0.7rem;
-    }
-    .booking-card .contact a {
-      color: var(--info);
-      text-decoration: none;
-    }
-
-    .booking-card .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    /* Buttons */
+    .booking-card .contact { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.7rem; }
+    .booking-card .contact a { color: var(--info); text-decoration: none; }
+    .booking-card .actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding: 0.55rem 0.9rem;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.55rem 0.9rem; border: none; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
     }
     .btn-sm { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--yellow-bright), #e8c547);
-      color: #1a2e1a;
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--yellow-bright), #e8c547); color: #1a2e1a; }
     .btn-primary:hover { filter: brightness(1.08); }
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
+    .btn-success { background: var(--success); color: #fff; }
     .btn-success:hover { filter: brightness(1.1); }
-    .btn-danger {
-      background: transparent;
-      border: 1.5px solid var(--danger);
-      color: var(--danger);
-    }
+    .btn-danger { background: transparent; border: 1.5px solid var(--danger); color: var(--danger); }
     .btn-danger:hover { background: rgba(231,76,60,0.15); }
-    .btn-ghost {
-      background: transparent;
-      border: 1.5px solid var(--muted);
-      color: var(--muted);
-    }
+    .btn-ghost { background: transparent; border: 1.5px solid var(--muted); color: var(--muted); }
     .btn-ghost:hover { border-color: var(--text); color: var(--text); }
     .btn-block { width: 100%; }
-
-    .empty-state {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: var(--muted);
-    }
+    .empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
     .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
-
-    /* Toast */
     .toast {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: var(--card2);
-      color: var(--text);
-      padding: 0.85rem 1.3rem;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      box-shadow: var(--shadow);
-      z-index: 200;
-      opacity: 0;
-      transition: all 0.3s ease;
-      max-width: 90%;
-      text-align: center;
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--card2); color: var(--text); padding: 0.85rem 1.3rem; border-radius: 10px;
+      font-weight: 600; font-size: 0.9rem; box-shadow: var(--shadow); z-index: 200;
+      opacity: 0; transition: all 0.3s ease; max-width: 90%; text-align: center;
     }
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     .toast.success { border-left: 4px solid var(--success); }
     .toast.error { border-left: 4px solid var(--danger); }
-
-    /* Confirm modal */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.7);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 150;
-      padding: 1.2rem;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none;
+      align-items: center; justify-content: center; z-index: 150; padding: 1.2rem;
     }
     .modal-overlay.show { display: flex; }
     .modal {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 1.6rem 1.4rem;
-      width: 100%;
-      max-width: 360px;
-      text-align: center;
+      background: var(--card); border-radius: 16px; padding: 1.6rem 1.4rem;
+      width: 100%; max-width: 360px; text-align: center;
     }
     .modal h3 { margin-bottom: 0.5rem; font-size: 1.15rem; }
     .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.3rem; }
-    .modal .modal-actions {
-      display: flex;
-      gap: 0.6rem;
-    }
+    .modal .modal-actions { display: flex; gap: 0.6rem; }
     .modal .modal-actions .btn { flex: 1; }
-
-    /* Detail modal */
-    .detail-grid {
-      text-align: left;
-      font-size: 0.9rem;
-      margin-bottom: 1.2rem;
-    }
+    .detail-grid { text-align: left; font-size: 0.9rem; margin-bottom: 1.2rem; }
     .detail-grid .d-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.4rem 0;
-      border-bottom: 1px solid #1e3a28;
+      display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #1e3a28;
     }
     .detail-grid .d-label { color: var(--muted); }
     .detail-grid .d-value { font-weight: 600; text-align: right; max-width: 60%; word-break: break-all; }
-
-    /* Quick actions on dashboard */
-    .quick-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
+    .loading-bar {
+      position: fixed; top: 0; left: 0; height: 3px; background: var(--yellow);
+      width: 0%; z-index: 9999; transition: width 0.3s;
     }
   </style>
 </head>
 <body>
+  <div class="loading-bar" id="loadingBar"></div>
 
-  <!-- LOGIN -->
   <div id="loginScreen" class="login-screen">
     <div class="login-card">
       <div class="logo">PICKLEBALL</div>
       <div class="sub">Admin Portal</div>
-      <div id="loginError" class="login-error">Incorrect password</div>
-      <input type="password" id="adminPass" placeholder="Enter admin password" autocomplete="current-password" />
-      <button class="btn btn-primary btn-block" onclick="tryLogin()">Sign In</button>
-      <p style="margin-top:1.2rem; font-size:0.75rem; color:var(--muted);">Default password: <strong>admin123</strong></p>
+      <div id="loginError" class="login-error">Invalid email or password</div>
+      <input type="email" id="adminEmail" placeholder="admin@pickleball.com" autocomplete="username" value="admin@pickleball.com" />
+      <input type="password" id="adminPass" placeholder="Password" autocomplete="current-password" />
+      <button class="btn btn-primary btn-block" id="loginBtn" onclick="tryLogin()">Sign In</button>
     </div>
   </div>
 
-  <!-- APP -->
   <div id="app" class="app">
     <div class="topbar">
       <button class="menu-btn" onclick="toggleSidebar()">☰</button>
       <div class="brand">PICKLEBALL Admin</div>
       <div style="width:32px;"></div>
     </div>
-
     <div id="sidebarOverlay" class="overlay-sidebar" onclick="closeSidebar()"></div>
-
     <aside class="sidebar" id="sidebar">
       <div class="side-brand">PICKLEBALL</div>
       <nav>
@@ -510,32 +249,22 @@
         <a href="#" data-page="pending" onclick="navTo('pending'); return false;">⏳ Pending</a>
         <a href="#" data-page="today" onclick="navTo('today'); return false;">📅 Today</a>
       </nav>
-      <div class="logout">
-        <button onclick="logout()">Log out</button>
-      </div>
+      <div class="logout"><button onclick="logout()">Log out</button></div>
     </aside>
-
     <main class="main">
-      <!-- DASHBOARD -->
       <div id="page-dashboard" class="page active">
         <div class="page-header">
           <h1>Dashboard</h1>
-          <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
+          <button class="btn btn-ghost btn-sm" onclick="refreshViews()">↻ Refresh</button>
         </div>
-
-        <div class="stats-grid" id="statsGrid">
-          <!-- filled by JS -->
-        </div>
-
+        <div class="stats-grid" id="statsGrid"></div>
         <h2 style="font-size:1.05rem; margin-bottom:0.8rem; font-weight:700;">Needs Attention</h2>
-        <div id="pendingQuick" class="quick-list"></div>
+        <div id="pendingQuick" class="booking-list"></div>
       </div>
-
-      <!-- ALL BOOKINGS -->
       <div id="page-bookings" class="page">
         <div class="page-header">
           <h1>All Bookings</h1>
-          <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
+          <button class="btn btn-ghost btn-sm" onclick="refreshViews()">↻ Refresh</button>
         </div>
         <div class="filters">
           <select id="filterStatus" onchange="renderBookings()">
@@ -555,28 +284,23 @@
         </div>
         <div id="bookingsList" class="booking-list"></div>
       </div>
-
-      <!-- PENDING -->
       <div id="page-pending" class="page">
         <div class="page-header">
           <h1>Pending Confirmation</h1>
-          <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
+          <button class="btn btn-ghost btn-sm" onclick="refreshViews()">↻ Refresh</button>
         </div>
         <div id="pendingList" class="booking-list"></div>
       </div>
-
-      <!-- TODAY -->
       <div id="page-today" class="page">
         <div class="page-header">
           <h1>Today’s Schedule</h1>
-          <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
+          <button class="btn btn-ghost btn-sm" onclick="refreshViews()">↻ Refresh</button>
         </div>
         <div id="todayList" class="booking-list"></div>
       </div>
     </main>
   </div>
 
-  <!-- CONFIRM / DELETE MODAL -->
   <div id="actionModal" class="modal-overlay">
     <div class="modal">
       <h3 id="modalTitle">Confirm</h3>
@@ -588,7 +312,6 @@
     </div>
   </div>
 
-  <!-- DETAIL MODAL -->
   <div id="detailModal" class="modal-overlay">
     <div class="modal" style="text-align:left;">
       <h3 style="text-align:center; margin-bottom:1rem;">Booking Details</h3>
@@ -600,148 +323,114 @@
 
   <div id="toast" class="toast"></div>
 
-  <script>
-    // ========== CONFIG ==========
-    const ADMIN_PASSWORD = 'admin123'; // Change later / move to Firebase Auth
-    const STORAGE_KEY = 'pb_bookings';
-    const LOCKS_KEY = 'pb_locks';
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, collection, doc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC1irCeoCkqHknXhcO8-G9ba7BS5-3V2EE",
+      authDomain: "pickleball-8254c.firebaseapp.com",
+      projectId: "pickleball-8254c",
+      storageBucket: "pickleball-8254c.firebasestorage.app",
+      messagingSenderId: "502353003597",
+      appId: "1:502353003597:web:7c42a5bb1626e949918804",
+      measurementId: "G-RZ39VCWB2E"
+    };
+
+    const ADMIN_EMAIL = "admin@pickleball.com";
     const PRICE_PER_HOUR = 350;
 
-    // ========== AUTH ==========
-    function tryLogin() {
-      const pass = document.getElementById('adminPass').value;
-      if (pass === ADMIN_PASSWORD) {
-        sessionStorage.setItem('pb_admin', '1');
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let bookingsCache = [];
+    let pendingAction = null;
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && user.email === ADMIN_EMAIL) {
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('app').classList.add('show');
-        refreshAll();
+        startBookingsListener();
       } else {
-        document.getElementById('loginError').classList.add('show');
+        document.getElementById('loginScreen').style.display = 'flex';
+        document.getElementById('app').classList.remove('show');
+        if (user) {
+          signOut(auth);
+          showLoginError('Only the admin account can access this portal.');
+        }
+      }
+    });
+
+    async function tryLogin() {
+      const email = document.getElementById('adminEmail').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      const btn = document.getElementById('loginBtn');
+      document.getElementById('loginError').classList.remove('show');
+      if (!email || !pass) { showLoginError('Please enter email and password.'); return; }
+      btn.disabled = true; btn.textContent = 'Signing in...'; startLoading();
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        if (cred.user.email !== ADMIN_EMAIL) {
+          await signOut(auth);
+          showLoginError('Only the registered admin email is allowed.');
+        }
+      } catch (err) {
+        console.error(err);
+        showLoginError('Invalid email or password.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Sign In'; stopLoading();
       }
     }
 
-    function logout() {
-      sessionStorage.removeItem('pb_admin');
-      location.reload();
+    function showLoginError(msg) {
+      const el = document.getElementById('loginError');
+      el.textContent = msg; el.classList.add('show');
     }
 
-    // Auto-login if already authenticated this session
-    if (sessionStorage.getItem('pb_admin') === '1') {
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('app').classList.add('show');
-    }
+    async function logout() { await signOut(auth); }
 
     document.getElementById('adminPass').addEventListener('keydown', e => {
       if (e.key === 'Enter') tryLogin();
     });
 
-    // ========== SIDEBAR ==========
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('open');
-      document.getElementById('sidebarOverlay').classList.toggle('show');
-    }
-    function closeSidebar() {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('sidebarOverlay').classList.remove('show');
-    }
-
-    function navTo(page) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + page).classList.add('active');
-      document.querySelectorAll('.sidebar a').forEach(a => {
-        a.classList.toggle('active', a.dataset.page === page);
+    function startBookingsListener() {
+      onSnapshot(collection(db, 'bookings'), (snap) => {
+        bookingsCache = [];
+        snap.forEach(d => bookingsCache.push({ id: d.id, ...d.data() }));
+        refreshViews();
+      }, (err) => {
+        console.error('Listener error:', err);
+        showToast('Error loading bookings', 'error');
       });
-      closeSidebar();
-      if (page === 'dashboard') renderDashboard();
-      if (page === 'bookings') renderBookings();
-      if (page === 'pending') renderPending();
-      if (page === 'today') renderToday();
     }
 
-    // ========== DATA ==========
-    function getBookings() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch { return []; }
-    }
-    function saveBookings(arr) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-      // Notify other tabs / customer site
-      window.dispatchEvent(new Event('storage'));
+    function startLoading() { document.getElementById('loadingBar').style.width = '70%'; }
+    function stopLoading() {
+      document.getElementById('loadingBar').style.width = '100%';
+      setTimeout(() => { document.getElementById('loadingBar').style.width = '0%'; }, 300);
     }
 
     function hourLabel(h) {
       const ampm = h >= 12 ? 'PM' : 'AM';
       const hr = h % 12 || 12;
-      return `${hr}:00 ${ampm}`;
+      return hr + ':00 ' + ampm;
     }
-
     function formatDisplayDate(dateStr) {
       if (!dateStr) return '—';
       const [y, m, d] = dateStr.split('-');
-      const dt = new Date(y, m - 1, d);
-      return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
     }
-
     function formatTime(ts) {
       if (!ts) return '—';
-      return new Date(ts).toLocaleString('en-US', {
-        month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
-      });
+      return new Date(ts).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
     }
-
-    function todayStr() {
-      const d = new Date();
-      return d.toISOString().slice(0, 10);
-    }
-
-    // ========== RENDER HELPERS ==========
-    function bookingCardHTML(b, showActions = true) {
-      const total = (b.duration || 1) * PRICE_PER_HOUR;
-      const end = (b.start || 0) + (b.duration || 1);
-      return `
-        <div class="booking-card ${b.status || 'pending'}" data-id="${b.id}">
-          <div class="row1">
-            <span class="court-badge">Court ${b.court}</span>
-            <span class="status-badge ${b.status || 'pending'}">${b.status || 'pending'}</span>
-          </div>
-          <div class="meta">
-            <strong>${formatDisplayDate(b.date)}</strong> ·
-            ${hourLabel(b.start)} – ${hourLabel(end)}
-            (${b.duration}h · ₱${total.toLocaleString()})
-          </div>
-          <div class="contact">
-            <strong>${escapeHtml(b.name)}</strong><br>
-            📱 ${escapeHtml(b.phone)} ·
-            <a href="${fbLink(b.fb)}" target="_blank" rel="noopener">FB: ${escapeHtml(b.fb)}</a>
-          </div>
-          ${showActions ? `
-          <div class="actions">
-            <button class="btn btn-ghost btn-sm" onclick="showDetail('${b.id}')">Details</button>
-            ${b.status === 'pending' ? `
-              <button class="btn btn-success btn-sm" onclick="confirmBooking('${b.id}')">✓ Confirm</button>
-              <button class="btn btn-danger btn-sm" onclick="askCancel('${b.id}')">Remove</button>
-            ` : ''}
-            ${b.status === 'confirmed' ? `
-              <button class="btn btn-danger btn-sm" onclick="askCancel('${b.id}')">Cancel</button>
-            ` : ''}
-            ${b.status === 'cancelled' ? `
-              <button class="btn btn-ghost btn-sm" onclick="askDelete('${b.id}')">Delete permanently</button>
-            ` : ''}
-          </div>` : ''}
-        </div>
-      `;
-    }
-
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
     function escapeHtml(str) {
       if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
-
     function fbLink(fb) {
       if (!fb) return '#';
       if (fb.startsWith('http')) return fb;
@@ -750,93 +439,79 @@
       return 'https://facebook.com/' + fb;
     }
 
-    // ========== PAGES ==========
+    function bookingCardHTML(b) {
+      const total = (b.duration || 1) * PRICE_PER_HOUR;
+      const end = (b.start || 0) + (b.duration || 1);
+      return '<div class="booking-card ' + (b.status || 'pending') + '" data-id="' + b.id + '">' +
+        '<div class="row1"><span class="court-badge">Court ' + b.court + '</span>' +
+        '<span class="status-badge ' + (b.status || 'pending') + '">' + (b.status || 'pending') + '</span></div>' +
+        '<div class="meta"><strong>' + formatDisplayDate(b.date) + '</strong> · ' +
+        hourLabel(b.start) + ' – ' + hourLabel(end) + ' (' + b.duration + 'h · ₱' + total.toLocaleString() + ')</div>' +
+        '<div class="contact"><strong>' + escapeHtml(b.name) + '</strong><br>📱 ' + escapeHtml(b.phone) +
+        ' · <a href="' + fbLink(b.fb) + '" target="_blank" rel="noopener">FB: ' + escapeHtml(b.fb) + '</a></div>' +
+        '<div class="actions">' +
+        '<button class="btn btn-ghost btn-sm" onclick="showDetail(\'' + b.id + '\')">Details</button>' +
+        (b.status === 'pending' ?
+          '<button class="btn btn-success btn-sm" onclick="confirmBooking(\'' + b.id + '\')">✓ Confirm</button>' +
+          '<button class="btn btn-danger btn-sm" onclick="askCancel(\'' + b.id + '\')">Remove</button>' : '') +
+        (b.status === 'confirmed' ?
+          '<button class="btn btn-danger btn-sm" onclick="askCancel(\'' + b.id + '\')">Cancel</button>' : '') +
+        (b.status === 'cancelled' ?
+          '<button class="btn btn-ghost btn-sm" onclick="askDelete(\'' + b.id + '\')">Delete permanently</button>' : '') +
+        '</div></div>';
+    }
+
     function renderDashboard() {
-      const bookings = getBookings();
-      const today = todayStr();
-
-      const pending = bookings.filter(b => b.status === 'pending');
-      const confirmed = bookings.filter(b => b.status === 'confirmed');
-      const todayBookings = bookings.filter(b => b.date === today && b.status !== 'cancelled');
+      const pending = bookingsCache.filter(b => b.status === 'pending');
+      const confirmed = bookingsCache.filter(b => b.status === 'confirmed');
+      const todayBookings = bookingsCache.filter(b => b.date === todayStr() && b.status !== 'cancelled');
       const revenue = confirmed.reduce((s, b) => s + (b.duration || 1) * PRICE_PER_HOUR, 0);
-
-      document.getElementById('statsGrid').innerHTML = `
-        <div class="stat-card pending">
-          <div class="value">${pending.length}</div>
-          <div class="label">Pending</div>
-        </div>
-        <div class="stat-card confirmed">
-          <div class="value">${confirmed.length}</div>
-          <div class="label">Confirmed</div>
-        </div>
-        <div class="stat-card">
-          <div class="value">${todayBookings.length}</div>
-          <div class="label">Today</div>
-        </div>
-        <div class="stat-card revenue">
-          <div class="value">₱${revenue.toLocaleString()}</div>
-          <div class="label">Revenue (confirmed)</div>
-        </div>
-      `;
-
+      document.getElementById('statsGrid').innerHTML =
+        '<div class="stat-card pending"><div class="value">' + pending.length + '</div><div class="label">Pending</div></div>' +
+        '<div class="stat-card confirmed"><div class="value">' + confirmed.length + '</div><div class="label">Confirmed</div></div>' +
+        '<div class="stat-card"><div class="value">' + todayBookings.length + '</div><div class="label">Today</div></div>' +
+        '<div class="stat-card revenue"><div class="value">₱' + revenue.toLocaleString() + '</div><div class="label">Revenue (confirmed)</div></div>';
       const quick = document.getElementById('pendingQuick');
       if (pending.length === 0) {
-        quick.innerHTML = `<div class="empty-state"><div class="icon">✓</div>No pending bookings. All clear!</div>`;
+        quick.innerHTML = '<div class="empty-state"><div class="icon">✓</div>No pending bookings. All clear!</div>';
       } else {
-        // Sort newest first
         pending.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         quick.innerHTML = pending.slice(0, 8).map(b => bookingCardHTML(b)).join('');
       }
     }
 
     function renderBookings() {
-      let list = getBookings();
+      let list = [...bookingsCache];
       const status = document.getElementById('filterStatus').value;
       const court = document.getElementById('filterCourt').value;
       const date = document.getElementById('filterDate').value;
-
       if (status !== 'all') list = list.filter(b => (b.status || 'pending') === status);
       if (court !== 'all') list = list.filter(b => b.court === court);
       if (date) list = list.filter(b => b.date === date);
-
-      // Newest first
       list.sort((a, b) => (b.createdAt || b.paidAt || 0) - (a.createdAt || a.paidAt || 0));
-
       const el = document.getElementById('bookingsList');
-      if (list.length === 0) {
-        el.innerHTML = `<div class="empty-state"><div class="icon">📭</div>No bookings match your filters.</div>`;
-      } else {
-        el.innerHTML = list.map(b => bookingCardHTML(b)).join('');
-      }
+      el.innerHTML = list.length === 0
+        ? '<div class="empty-state"><div class="icon">📭</div>No bookings match your filters.</div>'
+        : list.map(b => bookingCardHTML(b)).join('');
     }
 
     function renderPending() {
-      const list = getBookings()
-        .filter(b => b.status === 'pending')
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
+      const list = bookingsCache.filter(b => b.status === 'pending').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       const el = document.getElementById('pendingList');
-      if (list.length === 0) {
-        el.innerHTML = `<div class="empty-state"><div class="icon">✓</div>No pending bookings.</div>`;
-      } else {
-        el.innerHTML = list.map(b => bookingCardHTML(b)).join('');
-      }
+      el.innerHTML = list.length === 0
+        ? '<div class="empty-state"><div class="icon">✓</div>No pending bookings.</div>'
+        : list.map(b => bookingCardHTML(b)).join('');
     }
 
     function renderToday() {
-      const today = todayStr();
-      const list = getBookings()
-        .filter(b => b.date === today && b.status !== 'cancelled')
-        .sort((a, b) => (a.start || 0) - (b.start || 0));
-
+      const list = bookingsCache.filter(b => b.date === todayStr() && b.status !== 'cancelled').sort((a, b) => (a.start || 0) - (b.start || 0));
       const el = document.getElementById('todayList');
-      if (list.length === 0) {
-        el.innerHTML = `<div class="empty-state"><div class="icon">🌤</div>No bookings for today yet.</div>`;
-      } else {
-        el.innerHTML = list.map(b => bookingCardHTML(b)).join('');
-      }
+      el.innerHTML = list.length === 0
+        ? '<div class="empty-state"><div class="icon">🌤</div>No bookings for today yet.</div>'
+        : list.map(b => bookingCardHTML(b)).join('');
     }
 
+    function refreshViews() { renderDashboard(); renderBookings(); renderPending(); renderToday(); }
     function clearFilters() {
       document.getElementById('filterStatus').value = 'all';
       document.getElementById('filterCourt').value = 'all';
@@ -844,27 +519,14 @@
       renderBookings();
     }
 
-    function refreshAll() {
-      renderDashboard();
-      renderBookings();
-      renderPending();
-      renderToday();
-      showToast('Data refreshed', 'success');
-    }
-
-    // ========== ACTIONS ==========
-    let pendingAction = null;
-
-    function confirmBooking(id) {
-      const bookings = getBookings();
-      const idx = bookings.findIndex(b => b.id === id);
-      if (idx === -1) return;
-      bookings[idx].status = 'confirmed';
-      bookings[idx].confirmedAt = Date.now();
-      saveBookings(bookings);
-      showToast('Booking confirmed ✓', 'success');
-      refreshAll();
-      closeDetail();
+    async function confirmBooking(id) {
+      startLoading();
+      try {
+        await updateDoc(doc(db, 'bookings', id), { status: 'confirmed', confirmedAt: Date.now() });
+        showToast('Booking confirmed ✓', 'success');
+        closeDetail();
+      } catch (err) { console.error(err); showToast('Failed to confirm', 'error'); }
+      finally { stopLoading(); }
     }
 
     function askCancel(id) {
@@ -872,9 +534,7 @@
       document.getElementById('modalTitle').textContent = 'Cancel Booking?';
       document.getElementById('modalMessage').textContent = 'This will free the time slot on the public website. The customer will no longer have a reservation.';
       const btn = document.getElementById('modalConfirmBtn');
-      btn.className = 'btn btn-danger';
-      btn.textContent = 'Yes, Cancel';
-      btn.onclick = doPendingAction;
+      btn.className = 'btn btn-danger'; btn.textContent = 'Yes, Cancel'; btn.onclick = doPendingAction;
       document.getElementById('actionModal').classList.add('show');
     }
 
@@ -883,101 +543,100 @@
       document.getElementById('modalTitle').textContent = 'Delete Permanently?';
       document.getElementById('modalMessage').textContent = 'This cannot be undone. The record will be removed completely.';
       const btn = document.getElementById('modalConfirmBtn');
-      btn.className = 'btn btn-danger';
-      btn.textContent = 'Delete';
-      btn.onclick = doPendingAction;
+      btn.className = 'btn btn-danger'; btn.textContent = 'Delete'; btn.onclick = doPendingAction;
       document.getElementById('actionModal').classList.add('show');
     }
 
-    function doPendingAction() {
+    async function doPendingAction() {
       if (!pendingAction) return;
-      const bookings = getBookings();
-      const idx = bookings.findIndex(b => b.id === pendingAction.id);
-      if (idx === -1) { closeModal(); return; }
-
-      if (pendingAction.type === 'cancel') {
-        bookings[idx].status = 'cancelled';
-        bookings[idx].cancelledAt = Date.now();
-        saveBookings(bookings);
-        showToast('Booking cancelled – slot freed', 'success');
-      } else if (pendingAction.type === 'delete') {
-        bookings.splice(idx, 1);
-        saveBookings(bookings);
-        showToast('Booking deleted', 'success');
-      }
-      closeModal();
-      closeDetail();
-      refreshAll();
+      startLoading();
+      try {
+        if (pendingAction.type === 'cancel') {
+          await updateDoc(doc(db, 'bookings', pendingAction.id), { status: 'cancelled', cancelledAt: Date.now() });
+          showToast('Booking cancelled – slot freed', 'success');
+        } else if (pendingAction.type === 'delete') {
+          await deleteDoc(doc(db, 'bookings', pendingAction.id));
+          showToast('Booking deleted', 'success');
+        }
+        closeModal(); closeDetail();
+      } catch (err) { console.error(err); showToast('Action failed', 'error'); }
+      finally { stopLoading(); }
     }
 
-    function closeModal() {
-      document.getElementById('actionModal').classList.remove('show');
-      pendingAction = null;
-    }
+    function closeModal() { document.getElementById('actionModal').classList.remove('show'); pendingAction = null; }
 
     function showDetail(id) {
-      const b = getBookings().find(x => x.id === id);
+      const b = bookingsCache.find(x => x.id === id);
       if (!b) return;
       const total = (b.duration || 1) * PRICE_PER_HOUR;
       const end = (b.start || 0) + (b.duration || 1);
-
-      document.getElementById('detailContent').innerHTML = `
-        <div class="d-row"><span class="d-label">Status</span><span class="d-value"><span class="status-badge ${b.status}">${b.status}</span></span></div>
-        <div class="d-row"><span class="d-label">Court</span><span class="d-value">Court ${b.court}</span></div>
-        <div class="d-row"><span class="d-label">Date</span><span class="d-value">${formatDisplayDate(b.date)}</span></div>
-        <div class="d-row"><span class="d-label">Time</span><span class="d-value">${hourLabel(b.start)} – ${hourLabel(end)}</span></div>
-        <div class="d-row"><span class="d-label">Duration</span><span class="d-value">${b.duration} hour(s)</span></div>
-        <div class="d-row"><span class="d-label">Amount</span><span class="d-value">₱${total.toLocaleString()}</span></div>
-        <div class="d-row"><span class="d-label">Name</span><span class="d-value">${escapeHtml(b.name)}</span></div>
-        <div class="d-row"><span class="d-label">Phone</span><span class="d-value">${escapeHtml(b.phone)}</span></div>
-        <div class="d-row"><span class="d-label">Facebook</span><span class="d-value"><a href="${fbLink(b.fb)}" target="_blank">${escapeHtml(b.fb)}</a></span></div>
-        <div class="d-row"><span class="d-label">Booked at</span><span class="d-value">${formatTime(b.createdAt || b.paidAt)}</span></div>
-        ${b.confirmedAt ? `<div class="d-row"><span class="d-label">Confirmed</span><span class="d-value">${formatTime(b.confirmedAt)}</span></div>` : ''}
-        ${b.cancelledAt ? `<div class="d-row"><span class="d-label">Cancelled</span><span class="d-value">${formatTime(b.cancelledAt)}</span></div>` : ''}
-        <div class="d-row"><span class="d-label">ID</span><span class="d-value" style="font-size:0.75rem;">${b.id}</span></div>
-      `;
-
+      document.getElementById('detailContent').innerHTML =
+        '<div class="d-row"><span class="d-label">Status</span><span class="d-value"><span class="status-badge ' + b.status + '">' + b.status + '</span></span></div>' +
+        '<div class="d-row"><span class="d-label">Court</span><span class="d-value">Court ' + b.court + '</span></div>' +
+        '<div class="d-row"><span class="d-label">Date</span><span class="d-value">' + formatDisplayDate(b.date) + '</span></div>' +
+        '<div class="d-row"><span class="d-label">Time</span><span class="d-value">' + hourLabel(b.start) + ' – ' + hourLabel(end) + '</span></div>' +
+        '<div class="d-row"><span class="d-label">Duration</span><span class="d-value">' + b.duration + ' hour(s)</span></div>' +
+        '<div class="d-row"><span class="d-label">Amount</span><span class="d-value">₱' + total.toLocaleString() + '</span></div>' +
+        '<div class="d-row"><span class="d-label">Name</span><span class="d-value">' + escapeHtml(b.name) + '</span></div>' +
+        '<div class="d-row"><span class="d-label">Phone</span><span class="d-value">' + escapeHtml(b.phone) + '</span></div>' +
+        '<div class="d-row"><span class="d-label">Facebook</span><span class="d-value"><a href="' + fbLink(b.fb) + '" target="_blank">' + escapeHtml(b.fb) + '</a></span></div>' +
+        '<div class="d-row"><span class="d-label">Booked at</span><span class="d-value">' + formatTime(b.createdAt || b.paidAt) + '</span></div>' +
+        (b.confirmedAt ? '<div class="d-row"><span class="d-label">Confirmed</span><span class="d-value">' + formatTime(b.confirmedAt) + '</span></div>' : '') +
+        (b.cancelledAt ? '<div class="d-row"><span class="d-label">Cancelled</span><span class="d-value">' + formatTime(b.cancelledAt) + '</span></div>' : '') +
+        '<div class="d-row"><span class="d-label">ID</span><span class="d-value" style="font-size:0.75rem;">' + b.id + '</span></div>';
       const actions = document.getElementById('detailActions');
       let html = '';
       if (b.status === 'pending') {
-        html += `<button class="btn btn-success" onclick="confirmBooking('${b.id}')">✓ Confirm</button>`;
-        html += `<button class="btn btn-danger" onclick="askCancel('${b.id}')">Remove</button>`;
+        html += '<button class="btn btn-success" onclick="confirmBooking(\'' + b.id + '\')">✓ Confirm</button>';
+        html += '<button class="btn btn-danger" onclick="askCancel(\'' + b.id + '\')">Remove</button>';
       } else if (b.status === 'confirmed') {
-        html += `<button class="btn btn-danger" onclick="askCancel('${b.id}')">Cancel Booking</button>`;
+        html += '<button class="btn btn-danger" onclick="askCancel(\'' + b.id + '\')">Cancel Booking</button>';
       } else if (b.status === 'cancelled') {
-        html += `<button class="btn btn-danger" onclick="askDelete('${b.id}')">Delete Permanently</button>`;
+        html += '<button class="btn btn-danger" onclick="askDelete(\'' + b.id + '\')">Delete Permanently</button>';
       }
       actions.innerHTML = html;
-
       document.getElementById('detailModal').classList.add('show');
     }
 
-    function closeDetail() {
-      document.getElementById('detailModal').classList.remove('show');
+    function closeDetail() { document.getElementById('detailModal').classList.remove('show'); }
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('sidebarOverlay').classList.toggle('show');
     }
-
-    // ========== TOAST ==========
-    function showToast(msg, type = 'success') {
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('show');
+    }
+    function navTo(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.sidebar a').forEach(a => a.classList.toggle('active', a.dataset.page === page));
+      closeSidebar();
+      if (page === 'dashboard') renderDashboard();
+      if (page === 'bookings') renderBookings();
+      if (page === 'pending') renderPending();
+      if (page === 'today') renderToday();
+    }
+    function showToast(msg, type) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.className = 'toast ' + type + ' show';
+      t.textContent = msg; t.className = 'toast ' + (type || 'success') + ' show';
       setTimeout(() => t.classList.remove('show'), 2800);
     }
 
-    // ========== INIT ==========
-    if (sessionStorage.getItem('pb_admin') === '1') {
-      refreshAll();
-    }
-
-    // Live updates when customer site changes data in another tab
-    window.addEventListener('storage', () => {
-      if (sessionStorage.getItem('pb_admin') === '1') {
-        renderDashboard();
-        renderBookings();
-        renderPending();
-        renderToday();
-      }
-    });
+    window.tryLogin = tryLogin;
+    window.logout = logout;
+    window.toggleSidebar = toggleSidebar;
+    window.closeSidebar = closeSidebar;
+    window.navTo = navTo;
+    window.refreshViews = refreshViews;
+    window.clearFilters = clearFilters;
+    window.confirmBooking = confirmBooking;
+    window.askCancel = askCancel;
+    window.askDelete = askDelete;
+    window.doPendingAction = doPendingAction;
+    window.closeModal = closeModal;
+    window.showDetail = showDetail;
+    window.closeDetail = closeDetail;
   </script>
 </body>
 </html>
